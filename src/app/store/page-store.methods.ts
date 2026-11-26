@@ -11,8 +11,13 @@ import {
     Pages,
     PageStyles,
     PhotoConfig,
+    SectionsConfig,
     ShiftDirection,
 } from '../../types';
+import {
+    insertPageIntoSections,
+    removePageFromSections,
+} from './sections-range.utils';
 
 export type ShiftPagePositionParams = {
     pageIndex: number;
@@ -91,11 +96,18 @@ export const addPage = (
             pages.push(newPage);
         }
 
+        const insertionIndex =
+            afterPageIndex !== undefined ? afterPageIndex + 1 : pages.length - 1;
+
         return {
             ...state,
             activeAlbum: {
                 ...state.activeAlbum!,
                 pages,
+                sections: insertPageIntoSections(
+                    state.activeAlbum!.sections,
+                    insertionIndex,
+                ),
             },
             updatedAlbumStatus: 'Add Page',
         };
@@ -107,13 +119,18 @@ export const addPageWithPhotos = (
     store: WritableStateSource<AlbumState>,
 ) => {
     patchState(store, (state) => {
-        const pages: Pages = [...state.activeAlbum!.pages, page];
+        const album = state.activeAlbum!;
+        const pages: Pages = [...album.pages, page];
 
         return {
             ...state,
             activeAlbum: {
-                ...state.activeAlbum!,
+                ...album,
                 pages,
+                sections: insertPageIntoSections(
+                    album.sections,
+                    pages.length - 1,
+                ),
             },
             updatedAlbumStatus: 'Add Page',
         };
@@ -348,7 +365,7 @@ export const removePage = (pageIndex: number, store: Store) => {
     patchState(store, (state) => {
         const album = state.activeAlbum!;
 
-        const { pages } = album;
+        const pages = [...album.pages];
 
         pages.splice(pageIndex, 1);
 
@@ -358,6 +375,7 @@ export const removePage = (pageIndex: number, store: Store) => {
             activeAlbum: {
                 ...album,
                 pages,
+                sections: removePageFromSections(album.sections, pageIndex),
             } as Album,
         };
     });
@@ -405,6 +423,14 @@ export const movePage = (
         const insertIndex =
             afterIndex >= fromIndex ? afterIndex : afterIndex + 1;
         pages.splice(insertIndex, 0, page);
+        const sectionsAfterRemoval = removePageFromSections(
+            album.sections,
+            fromIndex,
+        );
+        const sections: SectionsConfig | undefined = insertPageIntoSections(
+            sectionsAfterRemoval,
+            insertIndex,
+        );
 
         return {
             ...state,
@@ -412,6 +438,7 @@ export const movePage = (
             activeAlbum: {
                 ...album,
                 pages,
+                sections,
             } as Album,
         };
     });
