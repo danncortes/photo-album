@@ -1,9 +1,19 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
-import { Directory, FileDir, FolderDir, Page } from '../../../types';
+import {
+    Component,
+    computed,
+    inject,
+    Injector,
+    input,
+    signal,
+} from '@angular/core';
+import { Directory, FileDir, FolderDir } from '../../../types';
 import { ThumbnailComponent } from '../thumbnail/thumbnail.component';
 import { AlbumStore } from '../../store/albums.store';
 import { Dialog, DialogRef } from '@angular/cdk/dialog';
-import { AddPagePhotosComponent } from '../add-page-photos/add-page-photos.component';
+import {
+    AddPagePhotosComponent,
+    AddPagePhotosResult,
+} from '../add-page-photos/add-page-photos.component';
 import { IconComponent } from '../icon/icon.component';
 
 type activeDirectory = {
@@ -22,6 +32,7 @@ type activeDirectory = {
 })
 export class DirectoryGalleryComponent {
     dialog = inject(Dialog);
+    private readonly injector = inject(Injector);
     readonly albumStore = inject(AlbumStore);
     directory = input.required<Directory>();
     isPhotoSelectionEnabled = signal<boolean>(false);
@@ -87,8 +98,9 @@ export class DirectoryGalleryComponent {
     }
 
     openAddPagePhotosDialog() {
-        const dialogRef: DialogRef<Page, AddPagePhotosComponent> =
+        const dialogRef: DialogRef<AddPagePhotosResult, AddPagePhotosComponent> =
             this.dialog.open(AddPagePhotosComponent, {
+                injector: this.injector,
                 minWidth: '600px',
                 data: {
                     albumId: this.albumStore.activeAlbum()?.id,
@@ -96,9 +108,12 @@ export class DirectoryGalleryComponent {
                 },
             });
 
-        dialogRef.closed.subscribe((page: Page | undefined) => {
-            if (page) {
-                this.albumStore.addPageWithPhotos(page);
+        dialogRef.closed.subscribe((result) => {
+            if (result) {
+                this.albumStore.addPageWithPhotos(
+                    result.page,
+                    result.afterPageIndex,
+                );
                 this.albumStore.clearSelectedPhotos();
             }
         });

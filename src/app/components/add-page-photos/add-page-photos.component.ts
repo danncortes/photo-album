@@ -1,19 +1,27 @@
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { AlbumStore } from './../../store/albums.store';
 import { Page, Pages, PhotoConfig } from './../../../types';
 import { FileDir, Proportion } from '../../../types';
 import { PagePreviewComponent } from '../page-preview/page-preview.component';
+import { PageSelectComponent } from '../page-select/page-select.component';
+
+export type AddPagePhotosResult = {
+    page: Page;
+    afterPageIndex: number;
+};
 
 @Component({
     selector: 'app-add-page-photos',
-    imports: [PagePreviewComponent],
+    imports: [PagePreviewComponent, PageSelectComponent],
     templateUrl: './add-page-photos.component.html',
     styleUrl: './add-page-photos.component.css',
 })
 export class AddPagePhotosComponent implements OnInit {
     readonly albumStore = inject(AlbumStore);
-    dialogRef = inject<DialogRef<Page>>(DialogRef<any>);
+    dialogRef = inject<DialogRef<AddPagePhotosResult>>(DialogRef);
+    pages = computed(() => this.albumStore.activeAlbum()?.pages ?? []);
+    afterPageIndex = signal(this.pages().length - 1);
     data: { photos: Set<FileDir>; albumId: string } = inject(DIALOG_DATA);
     landscapePhotos = signal(0);
     portraitPhotos = signal(0);
@@ -168,6 +176,6 @@ export class AddPagePhotosComponent implements OnInit {
     }
 
     selectTemplate(page: Page) {
-        this.dialogRef.close(page);
+        this.dialogRef.close({ page, afterPageIndex: this.afterPageIndex() });
     }
 }

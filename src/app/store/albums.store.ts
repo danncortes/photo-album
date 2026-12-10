@@ -296,7 +296,8 @@ export const AlbumStore = signalStore(
                 addPageDivElement(pageDivElement, store),
             addPage: (template: string, afterPageIndex?: number) =>
                 addPage(template, store, afterPageIndex),
-            addPageWithPhotos: (page: Page) => addPageWithPhotos(page, store),
+            addPageWithPhotos: (page: Page, afterPageIndex?: number) =>
+                addPageWithPhotos(page, store, afterPageIndex),
             downloadAlbumPages: async (
                 albumName: string,
                 resolution: DownloadResolution,

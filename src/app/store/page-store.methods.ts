@@ -8,7 +8,6 @@ import { AlbumState, AlbumStore, Store } from './albums.store';
 import {
     Album,
     Page,
-    Pages,
     PageStyles,
     PhotoConfig,
     SectionsConfig,
@@ -88,53 +87,45 @@ export const addPage = (
             template,
         };
 
-        const pages: Pages = [...state.activeAlbum!.pages];
-
-        if (afterPageIndex !== undefined) {
-            pages.splice(afterPageIndex + 1, 0, newPage);
-        } else {
-            pages.push(newPage);
-        }
-
-        const insertionIndex =
-            afterPageIndex !== undefined ? afterPageIndex + 1 : pages.length - 1;
-
         return {
-            ...state,
-            activeAlbum: {
-                ...state.activeAlbum!,
-                pages,
-                sections: insertPageIntoSections(
-                    state.activeAlbum!.sections,
-                    insertionIndex,
-                ),
-            },
+            activeAlbum: insertPage(
+                state.activeAlbum!,
+                newPage,
+                afterPageIndex,
+            ),
             updatedAlbumStatus: 'Add Page',
         };
     });
 };
 
+const insertPage = (
+    album: Album,
+    page: Page,
+    afterPageIndex = album.pages.length - 1,
+): Album => {
+    const pages = [...album.pages];
+    const insertionIndex = Math.max(
+        0,
+        Math.min(afterPageIndex + 1, pages.length),
+    );
+    pages.splice(insertionIndex, 0, page);
+
+    return {
+        ...album,
+        pages,
+        sections: insertPageIntoSections(album.sections, insertionIndex),
+    };
+};
+
 export const addPageWithPhotos = (
     page: Page,
     store: WritableStateSource<AlbumState>,
+    afterPageIndex?: number,
 ) => {
-    patchState(store, (state) => {
-        const album = state.activeAlbum!;
-        const pages: Pages = [...album.pages, page];
-
-        return {
-            ...state,
-            activeAlbum: {
-                ...album,
-                pages,
-                sections: insertPageIntoSections(
-                    album.sections,
-                    pages.length - 1,
-                ),
-            },
-            updatedAlbumStatus: 'Add Page',
-        };
-    });
+    patchState(store, (state) => ({
+        activeAlbum: insertPage(state.activeAlbum!, page, afterPageIndex),
+        updatedAlbumStatus: 'Add Page',
+    }));
 };
 
 const capturePage = (
