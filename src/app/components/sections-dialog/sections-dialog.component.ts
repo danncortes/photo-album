@@ -2,12 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 
-import {
-    Section,
-    SectionPosition,
-    SectionsConfig,
-    Subsection,
-} from '../../../types';
+import { Section, SectionsConfig, Subsection } from '../../../types';
 import { SectionRowComponent } from '../section-row/section-row.component';
 
 export type SectionsDialogData = {
@@ -26,13 +21,6 @@ export class SectionsDialogComponent {
     private data = inject<SectionsDialogData>(DIALOG_DATA);
 
     sections = signal<Section[]>(this.cloneSections());
-    position = signal<SectionPosition>(
-        this.data.sections?.position ?? 'top',
-    );
-    padding = signal<number>(this.data.sections?.padding ?? 0);
-    margin = signal<number>(this.data.sections?.margin ?? 0);
-    borderRadius = signal<number>(this.data.sections?.borderRadius ?? 0);
-    fontSize = signal<number>(this.data.sections?.fontSize ?? 0.3);
     pageCount = signal<number>(this.data.pageCount);
 
     addSection() {
@@ -113,12 +101,13 @@ export class SectionsDialogComponent {
 
     save() {
         const config: SectionsConfig = {
+            position: 'top',
+            padding: 0,
+            margin: 0,
+            borderRadius: 0,
+            fontSize: 0.3,
+            ...this.data.sections,
             sections: this.sections(),
-            position: this.position(),
-            padding: this.padding(),
-            margin: this.margin(),
-            borderRadius: this.borderRadius(),
-            fontSize: this.fontSize(),
         };
         this.dialogRef.close(config);
     }

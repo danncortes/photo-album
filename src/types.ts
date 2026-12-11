@@ -43,10 +43,13 @@ export type StyleSettings = {
     format: PageFormat;
     paddingTop: number;
     paddingBottom: number;
-    paddingRight: number;
-    paddingLeft: number;
+    paddingRight?: number;
+    paddingLeft?: number;
+    paddingIn?: number;
+    paddingOut?: number;
     gap: number;
     photoBorderRadius?: number;
+    sectionLabel?: Partial<SectionLabelSettings>;
 };
 
 export type PageFormat = {
@@ -97,11 +100,25 @@ export type Section = {
     subsections: Subsection[];
 };
 
-export type SectionsConfig = {
-    sections: Section[];
+export type SectionMargins = Partial<
+    Record<'top' | 'bottom' | 'in' | 'out', number>
+>;
+export type LegacySectionMargins = Record<
+    'top' | 'right' | 'bottom' | 'left',
+    number
+>;
+
+export type SectionLabelSettings = {
     position: SectionPosition;
     padding: number;
-    margin: number;
+    margin: number | SectionMargins | LegacySectionMargins;
     borderRadius: number;
     fontSize: number;
+    onTop?: boolean;
+    backgroundColor?: string;
+    fontColor?: string;
+};
+
+export type SectionsConfig = SectionLabelSettings & {
+    sections: Section[];
 };

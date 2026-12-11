@@ -1,8 +1,8 @@
 import { ElementRef } from '@angular/core';
-import { WritableStateSource, patchState } from '@ngrx/signals';
+import { WritableStateSource, getState, patchState } from '@ngrx/signals';
 import JSZip from 'jszip';
 import domtoimage from 'dom-to-image-more';
-import { Observable, Subject } from 'rxjs';
+import { Observable, of } from 'rxjs';
 
 import { AlbumState, AlbumStore, Store } from './albums.store';
 import {
@@ -445,35 +445,27 @@ export const updatePageSettings = (
     },
     store: Store,
 ): Observable<Album> => {
-    const sub = new Subject<Album>();
+    const album = getState(store).activeAlbum!;
+    const pages = [...album.pages];
+    const page = { ...pages[pageIndex] };
+    delete page.format;
+    delete page.gap;
+    delete page.paddingTop;
+    delete page.paddingRight;
+    delete page.paddingBottom;
+    delete page.paddingLeft;
+    delete page.paddingIn;
+    delete page.paddingOut;
+    delete page.photoBorderRadius;
+    delete page.sectionLabel;
+    pages[pageIndex] = { ...page, ...pageStyles };
 
-    patchState(store, (state) => {
-        const updatedAlbum: Album = { ...state.activeAlbum! };
-        const activeAlbum = state.activeAlbum!;
-
-        delete activeAlbum!.pages[pageIndex].format;
-        delete activeAlbum!.pages[pageIndex].gap;
-        delete activeAlbum!.pages[pageIndex].paddingTop;
-        delete activeAlbum!.pages[pageIndex].paddingRight;
-        delete activeAlbum!.pages[pageIndex].paddingBottom;
-        delete activeAlbum!.pages[pageIndex].paddingLeft;
-        delete activeAlbum!.pages[pageIndex].photoBorderRadius;
-
-        updatedAlbum.pages[pageIndex] = {
-            ...activeAlbum!.pages[pageIndex],
-            ...pageStyles,
-        };
-
-        sub.next(updatedAlbum);
-
-        return {
-            ...state,
-            activeAlbum: updatedAlbum,
-            updatedAlbumStatus: 'Update Page Settings',
-        };
+    const updatedAlbum = { ...album, pages };
+    patchState(store, {
+        activeAlbum: updatedAlbum,
+        updatedAlbumStatus: 'Update Page Settings',
     });
-
-    return sub.asObservable();
+    return of(updatedAlbum);
 };
 
 export const alignPhoto = (

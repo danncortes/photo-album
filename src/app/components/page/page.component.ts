@@ -13,15 +13,18 @@ import { Dialog, DialogRef } from '@angular/cdk/dialog';
 import { CdkMenu, CdkMenuTrigger } from '@angular/cdk/menu';
 
 import {
-    StyleSettings,
     Page,
     ShiftDirection,
     Section,
     Subsection,
     SectionsConfig,
+    SectionLabelSettings,
 } from '../../../types';
 import { PhotoComponent } from '../photo/photo.component';
 import { StyleSettingsComponent } from '../style-settings/style-settings.component';
+import { getPagePaddingKeys } from '../../helpers/page-padding';
+import { getSectionMargins } from '../../helpers/section-margins';
+import { getAlbumSectionLabel } from '../../helpers/section-label-settings';
 import { AlbumStore } from '../../store/albums.store';
 import { TemplatesComponent } from '../templates/templates.component';
 import {
@@ -61,9 +64,10 @@ export class PageComponent implements AfterContentInit {
     pageSection = computed<{
         section: Section;
         subsection: Subsection | undefined;
-        config: SectionsConfig;
+        config: SectionLabelSettings;
     } | null>(() => {
-        const config = this.albumStore.activeAlbum()?.sections;
+        const album = this.albumStore.activeAlbum();
+        const config = album?.sections;
         if (!config?.sections.length) return null;
         const idx = this.pageIndex();
         const section = config.sections.find(
@@ -73,7 +77,20 @@ export class PageComponent implements AfterContentInit {
         const subsection = section.subsections.find(
             (sub) => idx >= sub.from && idx <= sub.to,
         );
-        return { section, subsection, config };
+        const defaults = getAlbumSectionLabel(album!);
+        const overrides = this.page().sectionLabel;
+        const margin =
+            overrides?.margin === undefined
+                ? defaults.margin
+                : {
+                      ...this.getLogicalMargin(defaults.margin),
+                      ...this.getLogicalMargin(overrides.margin),
+                  };
+        return {
+            section,
+            subsection,
+            config: { ...defaults, ...overrides, margin },
+        };
     });
 
     constructor() {}
@@ -112,7 +129,7 @@ export class PageComponent implements AfterContentInit {
     });
 
     getPageGridMode(pageIndex: number): string {
-        if (!this.pageSection()) {
+        if (!this.pageSection() || this.pageSection()?.config.onTop) {
             return '';
         }
 
@@ -145,24 +162,65 @@ export class PageComponent implements AfterContentInit {
         return '';
     }
 
-    getPadding(position: string): string {
-        const posStr = position.charAt(0).toUpperCase() + position.slice(1);
-        const paddingPos = `padding${posStr}`;
+    getPadding(position: 'Top' | 'Right' | 'Bottom' | 'Left'): string {
+        const paddingPos = `padding${position}` as const;
+        const keys = getPagePaddingKeys(this.pageIndex());
+        const page = this.page();
+        const settings = this.albumStore.activeAlbum()!.settings;
+        const logicalKey =
+            position === 'Left'
+                ? keys.left
+                : position === 'Right'
+                  ? keys.right
+                  : undefined;
         const padding =
-            this.page()[paddingPos as keyof Page] ??
-            (this.albumStore.activeAlbum()!.settings[
-                paddingPos as keyof StyleSettings
-            ] ||
-                0);
+            (logicalKey && page[logicalKey]) ??
+            page[paddingPos] ??
+            (logicalKey && settings[logicalKey]) ??
+            settings[paddingPos] ??
+            0;
 
         return this.cmToPx(Number(padding)) + 'px';
     }
 
-    getSectionMargin(margin: number): string {
-        return this.cmToPx(margin) + 'px';
+    private getLogicalMargin(margin: SectionsConfig['margin']) {
+        if (
+            typeof margin === 'object' &&
+            'left' in margin &&
+            getPagePaddingKeys(this.pageIndex()).left === 'paddingIn'
+        ) {
+            return {
+                top: margin.top,
+                bottom: margin.bottom,
+                in: margin.left,
+                out: margin.right,
+            };
+        }
+        return getSectionMargins(margin);
     }
 
-    getSectionPadding(config: SectionsConfig): string {
+    getSectionMargin(margin: SectionsConfig['margin']): string {
+        const logical = this.getLogicalMargin(margin);
+        const { top, bottom } = logical;
+        const keys = getPagePaddingKeys(this.pageIndex());
+        const left =
+            typeof margin === 'object' && 'left' in margin
+                ? margin.left
+                : keys.left === 'paddingIn'
+                  ? logical.in
+                  : logical.out;
+        const right =
+            typeof margin === 'object' && 'right' in margin
+                ? margin.right
+                : keys.right === 'paddingIn'
+                  ? logical.in
+                  : logical.out;
+        return [top, right, bottom, left]
+            .map((value) => `${this.cmToPx(value ?? 0)}px`)
+            .join(' ');
+    }
+
+    getSectionPadding(config: SectionLabelSettings): string {
         if (!config.padding) return '0px';
         const base = this.cmToPx(config.padding);
         const extended = this.cmToPx(config.padding + config.padding * 0.8);
@@ -191,7 +249,7 @@ export class PageComponent implements AfterContentInit {
     });
 
     padding = computed(() => {
-        return `${this.getPadding('top')} ${this.getPadding('right')} ${this.getPadding('bottom')} ${this.getPadding('left')}`;
+        return `${this.getPadding('Top')} ${this.getPadding('Right')} ${this.getPadding('Bottom')} ${this.getPadding('Left')}`;
     });
 
     openTemplateDialog() {

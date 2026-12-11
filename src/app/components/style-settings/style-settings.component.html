@@ -1,74 +1,232 @@
-<div class="bg-base-100 rounded-md p-6 shadow-md">
+<div
+    class="bg-base-100 rounded-md p-6 shadow-md w-[680px] max-w-[95vw] max-h-[90vh] overflow-auto"
+>
     <form
         [formGroup]="form"
         (ngSubmit)="onFormSubmit()"
         class="page-settings-form form-sm"
     >
-        <div class="flex gap-4 mb-4">
-            <app-custom-input
-                class="grid"
-                label="Gap"
-                id="gap"
-                type="number"
-                formControlName="gap"
-            />
-            <app-custom-input
-                class="grid"
-                label="Border Radius (mm)"
-                id="photo-border-radius"
-                type="number"
-                formControlName="photoBorderRadius"
-            />
-        </div>
-        <h4 class="title">Page size (cm)</h4>
-        <div class="flex gap-4 mb-4">
-            <app-custom-input
-                class="grid"
-                label="Width"
-                id="page-width"
-                type="number"
-                formControlName="pageWidth"
-            />
-            <app-custom-input
-                class="grid"
-                label="Height"
-                id="page-height"
-                type="number"
-                formControlName="pageHeight"
-            />
-        </div>
-        <h4 class="title">Page padding (cm)</h4>
-        <div class="flex gap-4">
-            <app-custom-input
-                class="grid"
-                label="Padding Top"
-                id="padding-top"
-                type="number"
-                formControlName="paddingTop"
-            />
-            <app-custom-input
-                class="grid"
-                label="Padding Right"
-                id="padding-right"
-                type="number"
-                formControlName="paddingRight"
-            />
-        </div>
-        <div class="flex gap-4 mb-4">
-            <app-custom-input
-                class="grid"
-                label="Padding Left"
-                id="padding-left"
-                type="number"
-                formControlName="paddingLeft"
-            />
-            <app-custom-input
-                class="grid"
-                label="Padding Bottom"
-                id="padding-bottom"
-                type="number"
-                formControlName="paddingBottom"
-            />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4">
+            <div class="min-w-0">
+                <div class="flex gap-4 mb-4">
+                    <app-custom-input
+                        class="grid"
+                        label="Gap"
+                        id="gap"
+                        type="number"
+                        formControlName="gap"
+                    />
+                    <app-custom-input
+                        class="grid"
+                        label="Border Radius (mm)"
+                        id="photo-border-radius"
+                        type="number"
+                        formControlName="photoBorderRadius"
+                    />
+                </div>
+                <h4 class="title">Page size (cm)</h4>
+                <div class="flex gap-4 mb-4">
+                    <app-custom-input
+                        class="grid"
+                        label="Width"
+                        id="page-width"
+                        type="number"
+                        formControlName="pageWidth"
+                    />
+                    <app-custom-input
+                        class="grid"
+                        label="Height"
+                        id="page-height"
+                        type="number"
+                        formControlName="pageHeight"
+                    />
+                </div>
+                <h4 class="title">Page padding (cm)</h4>
+                <div class="flex gap-4">
+                    <app-custom-input
+                        class="grid"
+                        label="Padding Top"
+                        id="padding-top"
+                        type="number"
+                        formControlName="paddingTop"
+                    />
+                    <app-custom-input
+                        class="grid"
+                        label="Padding Out"
+                        id="padding-out"
+                        type="number"
+                        formControlName="paddingOut"
+                    />
+                </div>
+                <div class="flex gap-4 mb-4">
+                    <app-custom-input
+                        class="grid"
+                        label="Padding In"
+                        id="padding-in"
+                        type="number"
+                        formControlName="paddingIn"
+                    />
+                    <app-custom-input
+                        class="grid"
+                        label="Padding Bottom"
+                        id="padding-bottom"
+                        type="number"
+                        formControlName="paddingBottom"
+                    />
+                </div>
+            </div>
+            <fieldset class="min-w-0" [formGroup]="labelForm">
+                <legend class="title mb-2">Section label</legend>
+                @if (resolveMode() === 'page') {
+                    <p class="text-xs mb-2">
+                        Empty fields inherit the album settings.
+                    </p>
+                }
+                <div class="grid grid-cols-2 gap-2">
+                    <label class="grid gap-1 text-sm">
+                        Position
+                        <select
+                            class="select select-sm w-full"
+                            formControlName="position"
+                        >
+                            <option value="">Default</option>
+                            <option value="top">Top</option>
+                            <option value="bottom">Bottom</option>
+                            <option value="lateral">Lateral</option>
+                        </select>
+                    </label>
+                    <div class="grid content-center gap-1 text-sm">
+                        <label class="flex gap-2 items-center">
+                            <input
+                                type="checkbox"
+                                title="On top"
+                                class="checkbox checkbox-sm"
+                                [checked]="
+                                    labelForm.controls.onTop.value ??
+                                    inheritedOnTop()
+                                "
+                                (change)="
+                                    labelForm.controls.onTop.setValue(
+                                        $any($event.target).checked
+                                    )
+                                "
+                            />
+                            On top
+                        </label>
+                        @if (
+                            resolveMode() === 'page' &&
+                            labelForm.controls.onTop.value !== null
+                        ) {
+                            <button
+                                type="button"
+                                class="text-start underline text-xs"
+                                (click)="labelForm.controls.onTop.reset()"
+                            >
+                                Use album setting
+                            </button>
+                        }
+                    </div>
+                    @for (field of labelNumbers; track field.key) {
+                        <label class="grid gap-1 text-sm">
+                            {{ field.label }}
+                            <input
+                                class="input input-sm w-full"
+                                type="number"
+                                min="0"
+                                step="any"
+                                [formControlName]="field.key"
+                            />
+                        </label>
+                    }
+                    @for (side of marginSides; track side) {
+                        <label class="grid gap-1 text-sm">
+                            Margin {{ side }} (cm)
+                            <input
+                                class="input input-sm w-full"
+                                type="number"
+                                min="0"
+                                step="any"
+                                [formControlName]="side"
+                            />
+                        </label>
+                    }
+                    @if (resolveMode() === 'page') {
+                        @for (color of labelColors; track color.key) {
+                            <div class="grid gap-1 text-sm">
+                                <label class="grid gap-1">
+                                    {{ color.label }}
+                                    <input
+                                        class="input input-sm w-full"
+                                        type="color"
+                                        [value]="colorHex(color.key)"
+                                        (input)="
+                                            color.key === 'backgroundColor'
+                                                ? setBackgroundColor(
+                                                      $any($event.target).value,
+                                                      backgroundOpacity()
+                                                  )
+                                                : labelForm.controls.fontColor.setValue(
+                                                      $any($event.target).value
+                                                  )
+                                        "
+                                    />
+                                </label>
+                                @if (color.key === 'backgroundColor') {
+                                    <label class="grid gap-1">
+                                        Opacity ({{
+                                            (backgroundOpacity() * 100).toFixed(
+                                                0
+                                            )
+                                        }}%)
+                                        <input
+                                            type="range"
+                                            class="w-full"
+                                            min="0"
+                                            max="1"
+                                            step="0.01"
+                                            [value]="backgroundOpacity()"
+                                            (input)="
+                                                setBackgroundColor(
+                                                    colorHex(color.key),
+                                                    $any($event.target)
+                                                        .valueAsNumber
+                                                )
+                                            "
+                                        />
+                                    </label>
+                                }
+                                @if (
+                                    labelForm.controls[color.key].value !== null
+                                ) {
+                                    <button
+                                        type="button"
+                                        class="text-start underline text-xs"
+                                        (click)="
+                                            labelForm.controls[
+                                                color.key
+                                            ].reset()
+                                        "
+                                    >
+                                        Use section color
+                                    </button>
+                                } @else {
+                                    <button
+                                        type="button"
+                                        class="text-start underline text-xs"
+                                        (click)="
+                                            labelForm.controls[
+                                                color.key
+                                            ].setValue('#000000')
+                                        "
+                                    >
+                                        Override color
+                                    </button>
+                                }
+                            </div>
+                        }
+                    }
+                </div>
+            </fieldset>
         </div>
         <div class="flex justify-between">
             <button type="button" class="btn btn-sm" (click)="cancelForm()">

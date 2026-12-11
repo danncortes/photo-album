@@ -3866,8 +3866,8 @@
       {
         "photos": [
           {
-            "fileName": "benjamin-shoot14.png",
-            "path": "/2021/2021-01",
+            "fileName": "",
+            "path": "",
             "styles": []
           },
           {
@@ -3901,37 +3901,42 @@
       {
         "photos": [
           {
-            "fileName": "benjamin-shoot11.png",
+            "fileName": "Benjamin20(10).png",
             "path": "/2021/2021-01",
             "styles": []
           }
         ],
         "template": "1-1-1-1-1",
         "paddingTop": 0,
-        "paddingRight": 0,
+        "paddingOut": 0,
         "paddingBottom": 0,
-        "paddingLeft": 0,
-        "photoBorderRadius": 0
+        "paddingIn": 0,
+        "photoBorderRadius": 0,
+        "sectionLabel": {
+          "onTop": true,
+          "backgroundColor": "rgba(255, 255, 255, 0)",
+          "fontColor": "#ffffff"
+        }
       },
       {
         "photos": [
           {
-            "fileName": "benjamin-shoot10.png",
+            "fileName": "Benjamin20(9).png",
             "path": "/2021/2021-01",
             "styles": []
           },
           {
-            "fileName": "benjamin-shoot15.png",
+            "fileName": "Benjamin20(16).png",
             "path": "/2021/2021-01",
             "styles": []
           },
           {
-            "fileName": "benjamin-shoot12.png",
+            "fileName": "Benjamin20(11).png",
             "path": "/2021/2021-01",
             "styles": []
           },
           {
-            "fileName": "benjamin-shoot14.png",
+            "fileName": "Benjamin20(15).png",
             "path": "/2021/2021-01",
             "styles": []
           }
@@ -3939,32 +3944,37 @@
         "template": "4-1-1-4-4",
         "gap": 0,
         "paddingTop": 0,
-        "paddingRight": 0,
+        "paddingOut": 0,
         "paddingBottom": 0,
-        "paddingLeft": 0,
-        "photoBorderRadius": 0
+        "paddingIn": 0,
+        "photoBorderRadius": 0,
+        "sectionLabel": {
+          "onTop": true,
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontColor": "#ffffff"
+        }
       },
       {
         "template": "4-4-2-4-0",
         "photos": [
           {
+            "fileName": "Benjamin20(6).png",
             "path": "/2021/2021-01",
-            "fileName": "benjamin-shoot7.png",
             "styles": []
           },
           {
+            "fileName": "Benjamin20(4).png",
             "path": "/2021/2021-01",
-            "fileName": "benjamin-shoot5.png",
             "styles": []
           },
           {
+            "fileName": "Benjamin20(3).png",
             "path": "/2021/2021-01",
-            "fileName": "benjamin-shoot4.png",
             "styles": []
           },
           {
+            "fileName": "Benjamin20(2).png",
             "path": "/2021/2021-01",
-            "fileName": "benjamin-shoot3.png",
             "styles": []
           }
         ]
@@ -8624,19 +8634,42 @@
       }
     ],
     "settings": {
-      "format": {
-        "width": 28,
-        "height": 28
+      "sectionLabel": {
+        "position": "lateral",
+        "onTop": false,
+        "padding": 0.2,
+        "borderRadius": 0.3,
+        "fontSize": 0.5,
+        "margin": {
+          "top": 0.8,
+          "bottom": 0.8,
+          "in": 0,
+          "out": 1.2
+        }
       },
-      "gap": 0.8,
+      "format": {
+        "width": 30,
+        "height": 30
+      },
+      "gap": 0.5,
       "paddingTop": 0.8,
-      "paddingRight": 0.8,
+      "paddingOut": 0.5,
       "paddingBottom": 0.8,
-      "paddingLeft": 0.8,
-      "photoBorderRadius": 1
+      "paddingIn": 0.8,
+      "photoBorderRadius": 0.5
     },
     "updatedAlbumStatus": "Change Page Template",
     "sections": {
+      "position": "lateral",
+      "padding": 0.2,
+      "margin": {
+        "top": 0.8,
+        "bottom": 0.8,
+        "in": 0,
+        "out": 0.8
+      },
+      "borderRadius": 0.3,
+      "fontSize": 0.5,
       "sections": [
         {
           "name": "2021",
@@ -8647,11 +8680,11 @@
             {
               "name": "Januar",
               "from": 1,
-              "to": 2
+              "to": 3
             },
             {
               "name": "Februar",
-              "from": 3,
+              "from": 4,
               "to": 5
             },
             {
@@ -8983,12 +9016,7 @@
             }
           ]
         }
-      ],
-      "position": "lateral",
-      "padding": 0.2,
-      "margin": 0,
-      "borderRadius": 0,
-      "fontSize": 0.5
+      ]
     }
   },
   "tamino-und-benni": {

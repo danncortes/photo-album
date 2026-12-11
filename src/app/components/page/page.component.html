@@ -6,7 +6,7 @@
     <div
         class="page-template page-template--{{
             page().template
-        }} shadow-lg shadow-gray-400 box-border grid bg-white flex"
+        }} shadow-lg box-border grid flex"
         [style.gap]="gap()"
         [style.padding]="padding()"
     >
@@ -26,12 +26,24 @@
             [class.section-overlay--lateral]="
                 pageSection.config.position === 'lateral'
             "
+            [class.section-overlay--on-top]="pageSection.config.onTop"
+            [class.section-overlay--bottom]="
+                pageSection.config.position === 'bottom'
+            "
+            [class.section-overlay--right]="pageIndex() % 2 === 1"
         >
             <div
                 class="section-label"
+                [style.margin]="getSectionMargin(pageSection.config.margin)"
                 [style.padding]="getSectionPadding(pageSection.config)"
-                [style.background-color]="pageSection.section.color"
-                [style.color]="pageSection.section.fontColor"
+                [style.background-color]="
+                    pageSection.config.backgroundColor ??
+                    pageSection.section.color
+                "
+                [style.color]="
+                    pageSection.config.fontColor ??
+                    pageSection.section.fontColor
+                "
                 [style.border-radius]="
                     getSectionBorderRadius(pageSection.config.borderRadius)
                 "
