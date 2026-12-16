@@ -1,5 +1,6 @@
 import {
     Component,
+    computed,
     inject,
     Injector,
     OnDestroy,
@@ -8,6 +9,7 @@ import {
 } from '@angular/core';
 import { Dialog, DialogRef } from '@angular/cdk/dialog';
 import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
+import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { Router } from '@angular/router';
 
@@ -33,6 +35,7 @@ import { IconComponent } from '../icon/icon.component';
         DirectoryGalleryComponent,
         DirectoryGalleryComponent,
         IconComponent,
+        FormsModule,
         CdkMenu,
         CdkMenuItem,
         CdkMenuTrigger,
@@ -48,6 +51,54 @@ export class AlbumComponent implements OnInit, OnDestroy {
     private injector = inject(Injector);
     readonly albumStore = inject(AlbumStore);
     isDownloadingPages = signal(false);
+    downloadAll = signal(true);
+    downloadCustom = signal(false);
+    downloadFrom = signal<number | null>(1);
+    downloadTo = signal<number | null>(null);
+    customPages = signal('');
+    pageCount = computed(
+        () => this.albumStore.activeAlbum()?.pages.length ?? 0,
+    );
+    downloadSelection = computed(() => {
+        const count = this.pageCount();
+        if (this.downloadAll()) return null;
+
+        if (this.downloadCustom()) {
+            const tokens = this.customPages()
+                .split(',')
+                .map((token) => token.trim());
+            if (tokens.some((token) => !/^\d+$/.test(token))) return [];
+            const numbers = tokens.map(Number);
+            return numbers.every((number) => number >= 1 && number <= count)
+                ? [...new Set(numbers)]
+                : [];
+        }
+
+        const from = this.downloadFrom();
+        const to = this.downloadTo();
+        if (
+            from === null ||
+            to === null ||
+            !Number.isInteger(from) ||
+            !Number.isInteger(to) ||
+            from < 1 ||
+            to < from ||
+            to > count
+        )
+            return [];
+        return Array.from(
+            { length: to - from + 1 },
+            (_, index) => from + index,
+        );
+    });
+
+    resetDownloadSelection() {
+        this.downloadAll.set(true);
+        this.downloadCustom.set(false);
+        this.downloadFrom.set(1);
+        this.downloadTo.set(this.pageCount());
+        this.customPages.set('');
+    }
 
     constructor(
         private route: ActivatedRoute,
@@ -128,12 +179,23 @@ export class AlbumComponent implements OnInit, OnDestroy {
     }
 
     async downloadPages(resolution: DownloadResolution) {
+        const selection = this.downloadSelection();
+        if (
+            !this.pageCount() ||
+            selection?.length === 0 ||
+            this.isDownloadingPages()
+        )
+            return;
         this.isDownloadingPages.set(true);
-        await this.albumStore.downloadAlbumPages(
-            this.albumStore.activeAlbum()!.name,
-            resolution,
-        );
-        this.isDownloadingPages.set(false);
+        try {
+            await this.albumStore.downloadAlbumPages(
+                this.albumStore.activeAlbum()!.name,
+                resolution,
+                selection ?? undefined,
+            );
+        } finally {
+            this.isDownloadingPages.set(false);
+        }
     }
 
     ngOnDestroy(): void {

@@ -137,6 +137,14 @@ const initialState: AlbumState = {
                 { name: '4-4-3-3-1', order: ['s', 's', 's', 'p'] },
                 { name: '4-4-4-1-3', order: ['s', 's', 's', 'l'] },
             ],
+            [
+                { name: '4-5-1-3-1', order: ['s', 's', 'p', 'l'] },
+                { name: '4-5-2-3-1', order: ['s', 's', 'l', 'p'] },
+                { name: '4-5-3-3-1', order: ['p', 'l', 's', 's'] },
+                { name: '4-5-4-3-1', order: ['l', 'p', 's', 's'] },
+                { name: '4-5-5-3-1', order: ['s', 's', 'p', 'l'] },
+                { name: '4-5-6-3-1', order: ['s', 's', 'l', 'p'] },
+            ],
         ],
         [
             [
@@ -301,11 +309,13 @@ export const AlbumStore = signalStore(
             downloadAlbumPages: async (
                 albumName: string,
                 resolution: DownloadResolution,
+                pageNumbers?: number[],
             ) =>
                 await downloadAlbumPages(
                     albumName,
                     store.pageDivElements(),
                     resolution,
+                    pageNumbers,
                 ),
             downloadAlbumPage: async (
                 divElement: ElementRef<HTMLElement>,

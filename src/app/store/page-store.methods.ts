@@ -195,28 +195,25 @@ const OUTPUT_HEIGHTS: Record<DownloadResolution, number> = {
 };
 
 const generatePageImages = async (
-    pageDivElements: ElementRef<HTMLElement>[],
+    pages: { element: ElementRef<HTMLElement>; pageNumber: number }[],
     outputHeight: number,
 ) => {
-    const images: Blob[] = [];
+    const images: { blob: Blob; pageNumber: number }[] = [];
 
-    for (let i = 0; i < pageDivElements.length; i++) {
+    for (const { element, pageNumber } of pages) {
         try {
             const { width: normalizedWidth, height: normalizedHeight } =
-                setElementStylesToExport(pageDivElements[i]);
+                setElementStylesToExport(element);
 
             const aspectRatio = normalizedWidth / normalizedHeight;
             const outputWidth = outputHeight * aspectRatio;
 
-            const blob = await capturePage(
-                pageDivElements[i],
-                outputWidth,
-                outputHeight,
-            );
-            images.push(blob);
-            restoreElementStylesToExport(pageDivElements[i]);
+            const blob = await capturePage(element, outputWidth, outputHeight);
+            images.push({ blob, pageNumber });
         } catch (error) {
-            console.error(`Error capturing element ${i}:`, error);
+            console.error(`Error capturing page ${pageNumber}:`, error);
+        } finally {
+            restoreElementStylesToExport(element);
         }
     }
 
@@ -227,14 +224,29 @@ export const downloadAlbumPages = async (
     albumName: string,
     pageDivElements: ElementRef<HTMLElement>[],
     resolution: DownloadResolution = 'full',
+    pageNumbers?: number[],
 ) => {
     const outputHeight = OUTPUT_HEIGHTS[resolution];
-    const images = await generatePageImages(pageDivElements, outputHeight);
+    const elementsByPage = new Map<number, ElementRef<HTMLElement>>();
+    for (const element of pageDivElements) {
+        if (!element.nativeElement.isConnected) continue;
+        const id = element.nativeElement.closest('.page-container')?.id;
+        const match = id?.match(/^page-(\d+)$/);
+        if (match) elementsByPage.set(Number(match[1]) + 1, element);
+    }
+    const selected =
+        pageNumbers ?? [...elementsByPage.keys()].sort((a, b) => a - b);
+    const pages = selected.flatMap((pageNumber) => {
+        const element = elementsByPage.get(pageNumber);
+        return element ? [{ element, pageNumber }] : [];
+    });
+    const images = await generatePageImages(pages, outputHeight);
+    if (!images.length) return;
 
     const zip = new JSZip();
 
-    images.forEach((blob, index) => {
-        zip.file(`${albumName}-${index + 1}.png`, blob);
+    images.forEach(({ blob, pageNumber }) => {
+        zip.file(`${albumName}-${pageNumber}.png`, blob);
     });
 
     const zipBlob = await zip.generateAsync({ type: 'blob' });

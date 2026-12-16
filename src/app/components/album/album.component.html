@@ -24,7 +24,9 @@
             <button
                 class="mr-2 cursor-pointer download-all-pages"
                 [cdkMenuTriggerFor]="downloadMenu"
-                [disabled]="isDownloadingPages()"
+                [disabled]="isDownloadingPages() || !pageCount()"
+                (cdkMenuOpened)="resetDownloadSelection()"
+                aria-label="Download pages"
             >
                 @if (isDownloadingPages()) {
                     <span class="loading loading-xs loading-spinner"></span>
@@ -35,22 +37,88 @@
             <ng-template #downloadMenu>
                 <div
                     cdkMenu
-                    class="flex flex-col bg-base-100 rounded shadow-lg border border-base-300 py-1 z-50"
+                    class="flex w-72 flex-col gap-3 bg-base-100 rounded shadow-lg border border-base-300 p-4 z-50"
                 >
-                    <button
-                        cdkMenuItem
-                        class="px-4 py-2 text-sm text-left hover:bg-base-200"
-                        (click)="downloadPages('full')"
-                    >
-                        Full res
-                    </button>
-                    <button
-                        cdkMenuItem
-                        class="px-4 py-2 text-sm text-left hover:bg-base-200"
-                        (click)="downloadPages('draft')"
-                    >
-                        Draft
-                    </button>
+                    <label class="flex items-center gap-2">
+                        <input
+                            type="checkbox"
+                            class="checkbox checkbox-sm"
+                            [ngModel]="downloadAll()"
+                            (ngModelChange)="downloadAll.set($event)"
+                        />
+                        All
+                    </label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="grid gap-1 text-sm">
+                            From
+                            <input
+                                type="number"
+                                class="input input-sm w-full"
+                                min="1"
+                                [max]="pageCount()"
+                                [disabled]="downloadAll() || downloadCustom()"
+                                [ngModel]="downloadFrom()"
+                                (ngModelChange)="downloadFrom.set($event)"
+                            />
+                        </label>
+                        <label class="grid gap-1 text-sm">
+                            To
+                            <input
+                                type="number"
+                                class="input input-sm w-full"
+                                min="1"
+                                [max]="pageCount()"
+                                [disabled]="downloadAll() || downloadCustom()"
+                                [ngModel]="downloadTo()"
+                                (ngModelChange)="downloadTo.set($event)"
+                            />
+                        </label>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label class="flex items-center gap-2">
+                            <input
+                                type="checkbox"
+                                class="checkbox checkbox-sm"
+                                [disabled]="downloadAll()"
+                                [ngModel]="downloadCustom()"
+                                (ngModelChange)="downloadCustom.set($event)"
+                            />
+                            Custom
+                        </label>
+                        <input
+                            type="text"
+                            class="input input-sm min-w-0"
+                            placeholder="1, 3, 5"
+                            aria-label="Page numbers separated by commas"
+                            [disabled]="downloadAll() || !downloadCustom()"
+                            [ngModel]="customPages()"
+                            (ngModelChange)="customPages.set($event)"
+                        />
+                    </div>
+                    @if (downloadSelection()?.length === 0) {
+                        <p class="text-sm text-error">
+                            Enter valid page numbers from 1 to
+                            {{ pageCount() }}.
+                        </p>
+                    }
+                    <div class="flex gap-2">
+                        <button
+                            cdkMenuItem
+                            class="btn btn-sm"
+                            [disabled]="downloadSelection()?.length === 0"
+                            (click)="downloadPages('full')"
+                        >
+                            Full res
+                        </button>
+                        <button
+                            cdkMenuItem
+                            class="btn btn-sm"
+                            [disabled]="downloadSelection()?.length === 0"
+                            (click)="downloadPages('draft')"
+                        >
+                            Draft
+                        </button>
+                    </div>
                 </div>
             </ng-template>
             <button class="cursor-pointer" (click)="openAlbumSettingsDialog()">

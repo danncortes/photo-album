@@ -265,6 +265,50 @@ div[class*='page-template--4-4-4'] {
         'four four four';
 }
 
+div[class*='page-template--4-5-1'] {
+    grid-template-areas:
+        'one one one two two two'
+        'three three four four four four';
+}
+
+div[class*='page-template--4-5-2'] {
+    grid-template-areas:
+        'one one one two two two'
+        'three three three three four four';
+}
+
+div[class*='page-template--4-5-3'] {
+    grid-template-areas:
+        'one one two two two two'
+        'three three three four four four';
+}
+
+div[class*='page-template--4-5-4'] {
+    grid-template-areas:
+        'one one one one two two'
+        'three three three four four four';
+}
+
+div[class*='page-template--4-5-5'] {
+    grid-template-areas:
+        'one three'
+        'one three'
+        'one four'
+        'two four'
+        'two four'
+        'two four';
+}
+
+div[class*='page-template--4-5-6'] {
+    grid-template-areas:
+        'one three'
+        'one three'
+        'one three'
+        'two three'
+        'two four'
+        'two four';
+}
+
 div[class*='page-template--5-1-1'] {
     grid-template-columns: repeat(6, 1fr);
     grid-template-rows: repeat(2, 1fr);
