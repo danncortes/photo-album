@@ -4304,16 +4304,11 @@
             "path": "/2021/2021-07",
             "fileName": "IMG_3918.png",
             "styles": []
-          },
-          {
-            "fileName": "IMG_6350.png",
-            "path": "/2025/2025-03",
-            "styles": []
           }
         ]
       },
       {
-        "template": "4-4-4-1-3",
+        "template": "5-1-1-2-3",
         "photos": [
           {
             "fileName": "IMG_4302.png",
@@ -4340,8 +4335,8 @@
             "styles": []
           },
           {
-            "fileName": "IMG_5693.png",
-            "path": "/2024/05 mayo",
+            "fileName": "",
+            "path": "",
             "styles": []
           }
         ]
