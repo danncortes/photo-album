@@ -13,6 +13,11 @@ describe('PagePreviewComponent', () => {
 
         fixture = TestBed.createComponent(PagePreviewComponent);
         component = fixture.componentInstance;
+        fixture.componentRef.setInput('page', {
+            template: '1-1-1-1-1',
+            photos: [],
+        });
+        fixture.componentRef.setInput('albumId', 'test-album');
         fixture.detectChanges();
     });
 

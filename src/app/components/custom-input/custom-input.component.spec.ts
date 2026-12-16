@@ -13,6 +13,9 @@ describe('CustomInputComponent', () => {
 
         fixture = TestBed.createComponent(CustomInputComponent);
         component = fixture.componentInstance;
+        fixture.componentRef.setInput('label', 'Test field');
+        fixture.componentRef.setInput('id', 'test-field');
+        fixture.componentRef.setInput('type', 'text');
         fixture.detectChanges();
     });
 
