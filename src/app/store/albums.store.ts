@@ -47,6 +47,8 @@ import {
     MovePageParams,
     removePage,
     removePhoto,
+    removePhotoElement,
+    RemovePhotoElementParams,
     RemovePhotoParams,
     shiftPagePosition,
     ShiftPagePositionParams,
@@ -360,6 +362,8 @@ export const AlbumStore = signalStore(
                 alignPhoto(alignPhotoParams, store),
             removePhoto: (removePhotoParams: RemovePhotoParams) =>
                 removePhoto(removePhotoParams, store),
+            removePhotoElement: (params: RemovePhotoElementParams) =>
+                removePhotoElement(params, store),
             shiftPhotoPosition: (
                 shiftPhotoPositionParams: ShiftPhotoPositionParams,
             ) => shiftPhotoPosition(shiftPhotoPositionParams, store),

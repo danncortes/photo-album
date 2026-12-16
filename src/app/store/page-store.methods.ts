@@ -41,6 +41,8 @@ export type RemovePhotoParams = BasePhotoParam & {
     photo: PhotoConfig;
 };
 
+export type RemovePhotoElementParams = BasePhotoParam;
+
 export type ShiftPhotoPositionParams = BasePhotoParam & {
     direction: ShiftDirection;
 };
@@ -576,6 +578,30 @@ export const removePhoto = (
                 pages,
             } as Album,
             updatedAlbumStatus: 'Remove Photo',
+        };
+    });
+};
+
+export const removePhotoElement = (
+    { pageIndex, photoIndex }: RemovePhotoElementParams,
+    store: Store,
+) => {
+    patchState(store, (state) => {
+        const album = state.activeAlbum!;
+        const pages = [...album.pages];
+        const page = pages[pageIndex];
+        const photos = [...page.photos];
+
+        photos.splice(photoIndex, 1);
+        pages[pageIndex] = { ...page, photos };
+
+        return {
+            ...state,
+            activeAlbum: {
+                ...album,
+                pages,
+            } as Album,
+            updatedAlbumStatus: 'Remove Excess Photo',
         };
     });
 };

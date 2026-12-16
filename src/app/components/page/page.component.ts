@@ -61,6 +61,21 @@ export class PageComponent implements AfterContentInit {
         viewChild.required<ElementRef<HTMLElement>>('pageExportDiv');
     menuTrigger = viewChild(CdkMenuTrigger);
 
+    templatePhotoCapacity = computed(() => {
+        const capacity = Number(this.page().template.split('-')[0]);
+        return Number.isFinite(capacity) ? capacity : 0;
+    });
+
+    excessPhotos = computed(() => {
+        const photos = this.page()
+            .photos.map((photo, index) => ({ photo, index }))
+            .filter(({ photo }) => Boolean(photo.fileName));
+
+        return photos.slice(this.templatePhotoCapacity());
+    });
+
+    hasExcessPhotos = computed(() => this.excessPhotos().length > 0);
+
     pageSection = computed<{
         section: Section;
         subsection: Subsection | undefined;
@@ -285,6 +300,18 @@ export class PageComponent implements AfterContentInit {
 
     removePage(): void {
         this.albumStore.removePage(this.pageIndex());
+    }
+
+    getPhotoSrc(path: string, fileName: string): string {
+        const albumId = this.albumStore.activeAlbum()!.id;
+        return `assets/albums/${albumId}${path}/${fileName}`;
+    }
+
+    removeExcessPhoto(photoIndex: number): void {
+        this.albumStore.removePhotoElement({
+            pageIndex: this.pageIndex(),
+            photoIndex,
+        });
     }
 
     openMovePageDialog() {

@@ -1,71 +1,85 @@
 <div
-    [class]="`page ${getPageGridMode(this.pageIndex())}`"
+    class="page-frame"
+    [class.page-frame--warning]="hasExcessPhotos()"
     [style.aspect-ratio]="proportion() / 1"
-    #pageExportDiv
 >
-    <div
-        class="page-template page-template--{{
-            page().template
-        }} shadow-lg box-border grid flex"
-        [style.gap]="gap()"
-        [style.padding]="padding()"
-    >
-        @for (photo of page().photos; track $index) {
-            <app-photo
-                [photoIndex]="$index"
-                [photo]="photo"
-                [pageIndex]="pageIndex()"
-                [pagesPhotosLength]="page().photos.length"
-                [borderRadius]="photoBorderRadius()"
-            />
+    <div [class]="`page ${getPageGridMode(this.pageIndex())}`" #pageExportDiv>
+        <div
+            class="page-template page-template--{{
+                page().template
+            }} shadow-lg box-border grid flex"
+            [style.gap]="gap()"
+            [style.padding]="padding()"
+        >
+            @for (photo of page().photos; track $index) {
+                <app-photo
+                    [photoIndex]="$index"
+                    [photo]="photo"
+                    [pageIndex]="pageIndex()"
+                    [pagesPhotosLength]="page().photos.length"
+                    [borderRadius]="photoBorderRadius()"
+                />
+            }
+        </div>
+        @if (pageSection(); as pageSection) {
+            <div
+                [class]="`section-overlay ${getSectionClass(this.pageIndex())}`"
+                [class.section-overlay--lateral]="
+                    pageSection.config.position === 'lateral'
+                "
+                [class.section-overlay--on-top]="pageSection.config.onTop"
+                [class.section-overlay--bottom]="
+                    pageSection.config.position === 'bottom'
+                "
+                [class.section-overlay--right]="pageIndex() % 2 === 1"
+            >
+                <div
+                    class="section-label"
+                    [style.margin]="getSectionMargin(pageSection.config.margin)"
+                    [style.padding]="getSectionPadding(pageSection.config)"
+                    [style.background-color]="
+                        pageSection.config.backgroundColor ??
+                        pageSection.section.color
+                    "
+                    [style.color]="
+                        pageSection.config.fontColor ??
+                        pageSection.section.fontColor
+                    "
+                    [style.border-radius]="
+                        getSectionBorderRadius(pageSection.config.borderRadius)
+                    "
+                    [style.font-size]="
+                        getSectionFontSize(pageSection.config.fontSize)
+                    "
+                >
+                    <span class="section-name">{{
+                        pageSection.section.name
+                    }}</span>
+                    @if (pageSection.subsection) {
+                        <span class="subsection-name">{{
+                            pageSection.subsection.name
+                        }}</span>
+                    }
+                </div>
+            </div>
         }
     </div>
-    @if (pageSection(); as pageSection) {
-        <div
-            [class]="`section-overlay ${getSectionClass(this.pageIndex())}`"
-            [class.section-overlay--lateral]="
-                pageSection.config.position === 'lateral'
-            "
-            [class.section-overlay--on-top]="pageSection.config.onTop"
-            [class.section-overlay--bottom]="
-                pageSection.config.position === 'bottom'
-            "
-            [class.section-overlay--right]="pageIndex() % 2 === 1"
-        >
-            <div
-                class="section-label"
-                [style.margin]="getSectionMargin(pageSection.config.margin)"
-                [style.padding]="getSectionPadding(pageSection.config)"
-                [style.background-color]="
-                    pageSection.config.backgroundColor ??
-                    pageSection.section.color
-                "
-                [style.color]="
-                    pageSection.config.fontColor ??
-                    pageSection.section.fontColor
-                "
-                [style.border-radius]="
-                    getSectionBorderRadius(pageSection.config.borderRadius)
-                "
-                [style.font-size]="
-                    getSectionFontSize(pageSection.config.fontSize)
-                "
-            >
-                <span class="section-name">{{ pageSection.section.name }}</span>
-                @if (pageSection.subsection) {
-                    <span class="subsection-name">{{
-                        pageSection.subsection.name
-                    }}</span>
-                }
-            </div>
-        </div>
-    }
 </div>
 <div class="page-controls flex justify-between">
     <div class="text-gray-500">
         {{ pageIndex() + 1 }}
     </div>
     <div class="flex gap-3 page-controls__right">
+        @if (hasExcessPhotos()) {
+            <button
+                class="page-warning-button"
+                [cdkMenuTriggerFor]="photoOverflowMenu"
+                aria-label="Page photo warning"
+                title="Page has too many photos"
+            >
+                <app-icon name="exclamation-triangle" [size]="iconSize" />
+            </button>
+        }
         <button class="" cdkOverlayOrigin [cdkMenuTriggerFor]="menu">
             <app-icon name="cog-6-tooth" [size]="iconSize" />
         </button>
@@ -119,5 +133,33 @@
             [pageIndex]="pageIndex()"
             (closeMenu)="closeSettingsMenu()"
         />
+    </div>
+</ng-template>
+<ng-template #photoOverflowMenu>
+    <div cdkMenu class="photo-overflow-menu">
+        <p class="text-sm">
+            The page has more photos than the template supports. Delete the
+            photo or change the template.
+        </p>
+        <div class="photo-overflow-menu__photos">
+            @for (item of excessPhotos(); track item.index) {
+                <div class="photo-overflow-menu__photo">
+                    <img
+                        class="photo-overflow-menu__thumbnail"
+                        [src]="
+                            getPhotoSrc(item.photo.path, item.photo.fileName)
+                        "
+                        [alt]="item.photo.fileName"
+                    />
+                    <button
+                        cdkMenuItem
+                        class="btn btn-xs"
+                        (click)="removeExcessPhoto(item.index)"
+                    >
+                        Remove
+                    </button>
+                </div>
+            }
+        </div>
     </div>
 </ng-template>

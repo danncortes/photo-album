@@ -4308,7 +4308,7 @@
         ]
       },
       {
-        "template": "5-1-1-2-3",
+        "template": "4-4-4-1-3",
         "photos": [
           {
             "fileName": "IMG_4302.png",
@@ -4332,11 +4332,6 @@
           {
             "path": "/2021/2021-07",
             "fileName": "IMG_3671.png",
-            "styles": []
-          },
-          {
-            "fileName": "",
-            "path": "",
             "styles": []
           }
         ]
@@ -4540,7 +4535,7 @@
         ]
       },
       {
-        "template": "4-3-1-2-2",
+        "template": "4-1-1-4-4",
         "photos": [
           {
             "path": "/2021/2021-11",
@@ -7086,7 +7081,7 @@
         ]
       },
       {
-        "template": "3-3-3-1-2",
+        "template": "3-2-4-0-3",
         "photos": [
           {
             "path": "/2024/04 abril",
@@ -7765,11 +7760,57 @@
         ]
       },
       {
-        "template": "3-3-7-2-1",
         "photos": [
           {
+            "fileName": "IMG_5389.png",
             "path": "/2024/12 diciembre",
-            "fileName": "IMG_7668.png",
+            "styles": [
+              "object-position: top;"
+            ]
+          },
+          {
+            "fileName": "IMG_5391.png",
+            "path": "/2024/12 diciembre",
+            "styles": [
+              "object-position: top;"
+            ]
+          },
+          {
+            "fileName": "IMG_5413.png",
+            "path": "/2024/12 diciembre",
+            "styles": [
+              "object-position: top;"
+            ]
+          }
+        ],
+        "template": "3-3-7-2-1"
+      },
+      {
+        "photos": [
+          {
+            "fileName": "IMG_5673.png",
+            "path": "/2024/12 diciembre",
+            "styles": []
+          },
+          {
+            "fileName": "IMG_5502.png",
+            "path": "/2024/12 diciembre",
+            "styles": []
+          },
+          {
+            "fileName": "IMG_5612.png",
+            "path": "/2024/12 diciembre",
+            "styles": []
+          }
+        ],
+        "template": "3-1-3-3-0"
+      },
+      {
+        "template": "3-2-3-3-0",
+        "photos": [
+          {
+            "fileName": "IMG_5709.png",
+            "path": "/2024/12 diciembre",
             "styles": []
           },
           {
@@ -7778,9 +7819,11 @@
             "styles": []
           },
           {
-            "fileName": "",
-            "path": "",
-            "styles": []
+            "fileName": "8bc09f7a-f95e-4f23-917e-0bf351b96533.png",
+            "path": "/2024/12 diciembre",
+            "styles": [
+              "object-position: left;"
+            ]
           }
         ]
       },
@@ -7793,8 +7836,8 @@
             "styles": []
           },
           {
+            "fileName": "IMG_7737.png",
             "path": "/2024/12 diciembre",
-            "fileName": "IMG_7717.png",
             "styles": []
           },
           {
@@ -7810,53 +7853,48 @@
         ]
       },
       {
-        "template": "3-3-4-1-2",
+        "template": "3-2-3-3-0",
         "photos": [
+          {
+            "fileName": "IMG_5748.png",
+            "path": "/2024/12 diciembre",
+            "styles": []
+          },
           {
             "path": "/2024/12 diciembre",
             "fileName": "IMG_7794.png",
             "styles": []
           },
           {
+            "fileName": "IMG_5700.png",
             "path": "/2024/12 diciembre",
-            "fileName": "IMG_7838.png",
-            "styles": []
-          },
-          {
-            "path": "/2024/12 diciembre",
-            "fileName": "IMG_7777.png",
             "styles": []
           }
         ]
       },
       {
-        "template": "3-3-7-2-1",
+        "template": "3-1-3-3-0",
         "photos": [
           {
-            "path": "/2024/12 diciembre",
-            "fileName": "IMG_7874.png",
+            "fileName": "IMG_8074.png",
+            "path": "/2025/2025-01",
+            "styles": []
+          },
+          {
+            "fileName": "IMG_5973.png",
+            "path": "/2025/2025-01",
             "styles": []
           },
           {
             "path": "/2024/12 diciembre",
             "fileName": "IMG_7860.png",
             "styles": []
-          },
-          {
-            "path": "/2024/12 diciembre",
-            "fileName": "IMG_7867.png",
-            "styles": []
           }
         ]
       },
       {
-        "template": "4-2-1-2-2",
+        "template": "3-2-1-3-0",
         "photos": [
-          {
-            "path": "/2024/12 diciembre",
-            "fileName": "IMG_7889.png",
-            "styles": []
-          },
           {
             "path": "/2024/12 diciembre",
             "fileName": "IMG_7887.png",
@@ -7868,68 +7906,55 @@
             "styles": []
           },
           {
-            "fileName": "IMG_7875.png",
+            "fileName": "IMG_5842.png",
             "path": "/2024/12 diciembre",
             "styles": []
           }
         ]
       },
       {
-        "template": "3-3-8-2-1",
+        "template": "4-4-1-3-1",
         "photos": [
+          {
+            "path": "/2024/12 diciembre",
+            "fileName": "IMG_7894.png",
+            "styles": []
+          },
           {
             "path": "/2024/12 diciembre",
             "fileName": "IMG_7900.png",
             "styles": []
           },
           {
+            "fileName": "IMG_5846.png",
             "path": "/2024/12 diciembre",
-            "fileName": "IMG_7905.png",
-            "styles": []
+            "styles": [
+              "object-position: top;"
+            ]
           },
           {
+            "fileName": "IMG_5853.png",
             "path": "/2024/12 diciembre",
-            "fileName": "IMG_7894.png",
             "styles": []
           }
         ]
       },
       {
-        "template": "3-3-3-1-2",
+        "template": "3-1-3-3-0",
         "photos": [
           {
+            "fileName": "IMG_5939.png",
             "path": "/2025/2025-01",
-            "fileName": "IMG_7938.png",
             "styles": []
           },
           {
-            "fileName": "",
-            "path": "",
+            "fileName": "IMG_5930.png",
+            "path": "/2025/2025-01",
             "styles": []
           },
           {
-            "path": "/2025/2025-01",
-            "fileName": "IMG_7940.png",
-            "styles": []
-          }
-        ]
-      },
-      {
-        "template": "3-1-4-0-3",
-        "photos": [
-          {
-            "path": "/2025/2025-01",
-            "fileName": "IMG_7968.png",
-            "styles": []
-          },
-          {
-            "path": "/2025/2025-01",
-            "fileName": "IMG_7995.png",
-            "styles": []
-          },
-          {
-            "path": "/2025/2025-01",
-            "fileName": "IMG_8073.png",
+            "fileName": "IMG_7874.png",
+            "path": "/2024/12 diciembre",
             "styles": []
           }
         ]
@@ -7938,13 +7963,13 @@
         "template": "3-3-4-1-2",
         "photos": [
           {
-            "path": "/2025/2025-01",
-            "fileName": "IMG_7990.png",
+            "fileName": "IMG_5837.png",
+            "path": "/2024/12 diciembre",
             "styles": []
           },
           {
-            "path": "/2025/2025-01",
-            "fileName": "IMG_7971.png",
+            "fileName": "IMG_7905.png",
+            "path": "/2024/12 diciembre",
             "styles": []
           },
           {
@@ -7957,41 +7982,28 @@
         ]
       },
       {
-        "template": "3-3-5-1-2",
+        "template": "4-3-1-2-2",
         "photos": [
           {
+            "fileName": "IMG_6011.png",
             "path": "/2025/2025-01",
-            "fileName": "IMG_8141.png",
+            "styles": [
+              "object-position: top;"
+            ]
+          },
+          {
+            "fileName": "IMG_6014.png",
+            "path": "/2025/2025-01",
             "styles": []
           },
           {
+            "fileName": "IMG_6030.png",
             "path": "/2025/2025-01",
-            "fileName": "IMG_8119.png",
             "styles": []
           },
           {
+            "fileName": "IMG_5949.png",
             "path": "/2025/2025-01",
-            "fileName": "IMG_8147.png",
-            "styles": []
-          }
-        ]
-      },
-      {
-        "template": "3-2-2-0-3",
-        "photos": [
-          {
-            "path": "/2025/2025-01",
-            "fileName": "IMG_8224.png",
-            "styles": []
-          },
-          {
-            "path": "/2025/2025-01",
-            "fileName": "IMG_8248.png",
-            "styles": []
-          },
-          {
-            "path": "/2025/2025-01",
-            "fileName": "IMG_8284.png",
             "styles": []
           }
         ]
@@ -7999,12 +8011,52 @@
       {
         "photos": [
           {
-            "fileName": "",
-            "path": "",
+            "fileName": "IMG_6020.png",
+            "path": "/2025/2025-01",
             "styles": []
           }
         ],
         "template": "1-1-1-1-1"
+      },
+      {
+        "photos": [
+          {
+            "fileName": "IMG_6194.png",
+            "path": "/2025/2025-01",
+            "styles": []
+          },
+          {
+            "fileName": "IMG_6233.png",
+            "path": "/2025/2025-01",
+            "styles": []
+          },
+          {
+            "fileName": "IMG_6067.png",
+            "path": "/2025/2025-01",
+            "styles": []
+          }
+        ],
+        "template": "3-2-1-3-0"
+      },
+      {
+        "template": "3-2-3-3-0",
+        "photos": [
+          {
+            "fileName": "IMG_8087.png",
+            "path": "/2025/2025-01",
+            "styles": []
+          },
+          {
+            "fileName": "IMG_8147.png",
+            "path": "/2025/2025-01",
+            "styles": []
+          },
+          {
+            "fileName": "IMG_8141.png",
+            "path": "/2025/2025-01",
+            "styles": []
+          }
+        ]
       },
       {
         "photos": [
@@ -8345,7 +8397,7 @@
         ]
       },
       {
-        "template": "3-1-2-0-3",
+        "template": "4-3-3-2-2",
         "photos": [
           {
             "path": "/2025/2025-07",
@@ -8360,6 +8412,11 @@
           {
             "path": "/2025/2025-07",
             "fileName": "IMG_9434.png",
+            "styles": []
+          },
+          {
+            "fileName": "bcf3746c-f612-4364-a4cf-e273a1566abc.png",
+            "path": "/2025/2025-07",
             "styles": []
           }
         ]
@@ -8377,12 +8434,14 @@
         "template": "1-1-1-1-1"
       },
       {
-        "template": "3-2-4-0-3",
+        "template": "3-3-8-2-1",
         "photos": [
           {
+            "fileName": "IMG_7516.png",
             "path": "/2025/2025-08",
-            "fileName": "IMG_9597.png",
-            "styles": []
+            "styles": [
+              "object-position: top;"
+            ]
           },
           {
             "path": "/2025/2025-08",
@@ -8390,31 +8449,66 @@
             "styles": []
           },
           {
+            "fileName": "IMG_9696.png",
             "path": "/2025/2025-08",
-            "fileName": "IMG_9591.png",
             "styles": []
           }
         ]
       },
       {
-        "template": "3-1-4-0-3",
         "photos": [
           {
+            "fileName": "IMG_7598.png",
             "path": "/2025/2025-08",
-            "fileName": "IMG_9688.png",
             "styles": []
           },
           {
+            "fileName": "IMG_7589.png",
             "path": "/2025/2025-08",
-            "fileName": "IMG_9663.png",
             "styles": []
           },
           {
+            "fileName": "IMG_7605.png",
             "path": "/2025/2025-08",
-            "fileName": "IMG_9631.png",
+            "styles": []
+          }
+        ],
+        "template": "3-1-2-0-3"
+      },
+      {
+        "template": "2-1-1-2-0",
+        "photos": [
+          {
+            "fileName": "IMG_7798.png",
+            "path": "/2025/2025-08",
+            "styles": []
+          },
+          {
+            "fileName": "IMG_7569.png",
+            "path": "/2025/2025-08",
             "styles": []
           }
         ]
+      },
+      {
+        "photos": [
+          {
+            "fileName": "IMG_7790.png",
+            "path": "/2025/2025-08",
+            "styles": []
+          },
+          {
+            "fileName": "IMG_7717.png",
+            "path": "/2025/2025-08",
+            "styles": []
+          },
+          {
+            "fileName": "IMG_7687.png",
+            "path": "/2025/2025-08",
+            "styles": []
+          }
+        ],
+        "template": "3-3-3-1-2"
       },
       {
         "template": "3-2-4-0-3",
@@ -8425,8 +8519,8 @@
             "styles": []
           },
           {
+            "fileName": "IMG_9591.png",
             "path": "/2025/2025-08",
-            "fileName": "IMG_9696.png",
             "styles": []
           },
           {
@@ -8457,24 +8551,29 @@
         ]
       },
       {
-        "template": "3-2-1-3-0",
         "photos": [
           {
-            "path": "/2025/2025-09",
-            "fileName": "IMG_9828.png",
+            "fileName": "IMG_7759.png",
+            "path": "/2025/2025-08",
             "styles": []
           },
           {
+            "fileName": "IMG_7917.png",
             "path": "/2025/2025-09",
+            "styles": []
+          },
+          {
+            "fileName": "IMG_7765.png",
+            "path": "/2025/2025-08",
+            "styles": []
+          },
+          {
             "fileName": "IMG_9875.png",
-            "styles": []
-          },
-          {
             "path": "/2025/2025-09",
-            "fileName": "IMG_9889.png",
             "styles": []
           }
-        ]
+        ],
+        "template": "4-1-1-4-4"
       },
       {
         "template": "3-2-2-0-3",
@@ -8497,11 +8596,31 @@
         ]
       },
       {
-        "template": "3-3-5-1-2",
         "photos": [
           {
+            "fileName": "IMG_7922.png",
             "path": "/2025/2025-09",
-            "fileName": "IMG_9913.png",
+            "styles": []
+          },
+          {
+            "fileName": "a26a3100-c31c-482d-8396-c4f744a7b9c2.png",
+            "path": "/2025/2025-09",
+            "styles": []
+          },
+          {
+            "fileName": "IMG_7887.png",
+            "path": "/2025/2025-09",
+            "styles": []
+          }
+        ],
+        "template": "3-1-3-3-0"
+      },
+      {
+        "template": "3-2-3-3-0",
+        "photos": [
+          {
+            "fileName": "IMG_7985.png",
+            "path": "/2025/2025-09",
             "styles": []
           },
           {
@@ -8512,46 +8631,6 @@
           {
             "path": "/2025/2025-09",
             "fileName": "IMG_9900.png",
-            "styles": []
-          }
-        ]
-      },
-      {
-        "template": "3-3-2-2-1",
-        "photos": [
-          {
-            "path": "/2025/2025-10",
-            "fileName": "IMG_0150.png",
-            "styles": []
-          },
-          {
-            "path": "/2025/2025-10",
-            "fileName": "IMG_0120.png",
-            "styles": []
-          },
-          {
-            "path": "/2025/2025-10",
-            "fileName": "a0a16088-d9ac-4c94-a0e5-a4ac3bb7464d.png",
-            "styles": []
-          }
-        ]
-      },
-      {
-        "template": "3-3-6-1-2",
-        "photos": [
-          {
-            "path": "/2025/2025-10",
-            "fileName": "IMG_0157.png",
-            "styles": []
-          },
-          {
-            "path": "/2025/2025-10",
-            "fileName": "image_96E1EFF8_E83A_4D2E_B895_DEC13DD1BB82_1760800741_68f3aff1f16bcd604394e282.png",
-            "styles": []
-          },
-          {
-            "path": "/2025/2025-10",
-            "fileName": "IMG_0160.png",
             "styles": []
           }
         ]
@@ -8597,6 +8676,26 @@
         ]
       },
       {
+        "template": "3-3-2-2-1",
+        "photos": [
+          {
+            "fileName": "IMG_8104.png",
+            "path": "/2025/2025-10",
+            "styles": []
+          },
+          {
+            "path": "/2025/2025-10",
+            "fileName": "IMG_0120.png",
+            "styles": []
+          },
+          {
+            "path": "/2025/2025-10",
+            "fileName": "a0a16088-d9ac-4c94-a0e5-a4ac3bb7464d.png",
+            "styles": []
+          }
+        ]
+      },
+      {
         "template": "3-3-3-1-2",
         "photos": [
           {
@@ -8617,21 +8716,23 @@
         ]
       },
       {
-        "template": "3-2-4-0-3",
+        "template": "3-2-3-3-0",
         "photos": [
           {
+            "fileName": "IMG_8295.png",
             "path": "/2025/2025-11",
+            "styles": [
+              "object-position: top;"
+            ]
+          },
+          {
             "fileName": "IMG_8303.png",
+            "path": "/2025/2025-11",
             "styles": []
           },
           {
+            "fileName": "IMG_0369.png",
             "path": "/2025/2025-11",
-            "fileName": "IMG_0371.png",
-            "styles": []
-          },
-          {
-            "path": "/2025/2025-11",
-            "fileName": "IMG_0335.png",
             "styles": []
           }
         ]
@@ -8707,6 +8808,28 @@
         ]
       },
       {
+        "template": "3-1-4-0-3",
+        "photos": [
+          {
+            "path": "/2025/2025-12",
+            "fileName": "IMG_8537.png",
+            "styles": []
+          },
+          {
+            "path": "/2025/2025-12",
+            "fileName": "IMG_8495.png",
+            "styles": [
+              "object-position: right;"
+            ]
+          },
+          {
+            "path": "/2025/2025-12",
+            "fileName": "IMG_8496.png",
+            "styles": []
+          }
+        ]
+      },
+      {
         "template": "3-3-3-1-2",
         "photos": [
           {
@@ -8727,45 +8850,11 @@
         ]
       },
       {
-        "template": "3-3-1-2-1",
+        "template": "1-1-1-1-1",
         "photos": [
           {
-            "path": "/2025/2025-12",
-            "fileName": "IMG_0693.png",
-            "styles": []
-          },
-          {
-            "path": "/2025/2025-12",
             "fileName": "IMG_8785.png",
-            "styles": []
-          },
-          {
             "path": "/2025/2025-12",
-            "fileName": "IMG_8786.png",
-            "styles": [
-              "object-position: top;"
-            ]
-          }
-        ]
-      },
-      {
-        "template": "3-1-4-0-3",
-        "photos": [
-          {
-            "path": "/2025/2025-12",
-            "fileName": "IMG_8537.png",
-            "styles": []
-          },
-          {
-            "path": "/2025/2025-12",
-            "fileName": "IMG_8495.png",
-            "styles": [
-              "object-position: right;"
-            ]
-          },
-          {
-            "path": "/2025/2025-12",
-            "fileName": "IMG_8496.png",
             "styles": []
           }
         ]
@@ -9019,7 +9108,7 @@
         {
           "name": "2024",
           "from": 133,
-          "to": 182,
+          "to": 184,
           "color": "rgba(218, 186, 233, 1)",
           "fontColor": "#570080",
           "subsections": [
@@ -9081,76 +9170,76 @@
             {
               "name": "Dezember",
               "from": 174,
-              "to": 182
+              "to": 184
             }
           ]
         },
         {
           "name": "2025",
-          "from": 181,
-          "to": 227,
+          "from": 183,
+          "to": 231,
           "color": "rgba(126, 196, 191, 1)",
           "fontColor": "#2f6054",
           "subsections": [
             {
               "name": "Januar",
-              "from": 183,
-              "to": 188
-            },
-            {
-              "name": "Februar",
-              "from": 189,
+              "from": 185,
               "to": 190
             },
             {
-              "name": "März",
+              "name": "Februar",
               "from": 191,
-              "to": 193
+              "to": 192
+            },
+            {
+              "name": "März",
+              "from": 193,
+              "to": 195
             },
             {
               "name": "April",
-              "from": 194,
-              "to": 197
-            },
-            {
-              "name": "Mai",
-              "from": 198,
+              "from": 196,
               "to": 199
             },
             {
-              "name": "Juni",
+              "name": "Mai",
               "from": 200,
-              "to": 205
+              "to": 201
             },
             {
-              "name": "Juli",
-              "from": 206,
+              "name": "Juni",
+              "from": 202,
               "to": 207
             },
             {
-              "name": "August",
+              "name": "Juli",
               "from": 208,
-              "to": 211
+              "to": 209
+            },
+            {
+              "name": "August",
+              "from": 210,
+              "to": 216
             },
             {
               "name": "September",
-              "from": 212,
-              "to": 214
-            },
-            {
-              "name": "Oktober",
-              "from": 215,
+              "from": 217,
               "to": 219
             },
             {
-              "name": "November",
+              "name": "Oktober",
               "from": 220,
-              "to": 220
+              "to": 223
+            },
+            {
+              "name": "November",
+              "from": 224,
+              "to": 224
             },
             {
               "name": "Dezember",
-              "from": 221,
-              "to": 227
+              "from": 225,
+              "to": 231
             }
           ]
         }
