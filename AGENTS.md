@@ -14,5 +14,4 @@ español el motivo y las consecuencias de cambios importantes con ejemplos del e
 - Actualiza docs/ cuando cambien contratos, stack o decisiones. Para cerrar
   ejecuta npm run verify. Si cambia Express, añade pruebas aisladas del servidor.
   Para UI comprueba también el flujo afectado con datos ficticios.
-- Revisa diff y archivos preparados, informa riesgos y resultados. Tras validar,
-  commit y push en la rama actual sin crear ramas ni PR.
+- Revisa diff y archivos preparados, informa riesgos y resultados.
