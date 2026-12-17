@@ -301,23 +301,21 @@ export const changePageTemplate = ({
 }) => {
     patchState(store, (state) => {
         const album = state.activeAlbum!;
-
-        const { pages } = album;
-        const [newPhotosNumber] = template;
-        const [currentPhotosNumber] = pages[pageIndex].template;
-
-        pages[pageIndex].template = template;
+        const pages = [...album.pages];
+        const currentPage = pages[pageIndex];
+        const [newPhotosNumber] = template.split('-');
+        const [currentPhotosNumber] = currentPage.template.split('-');
 
         const additionalPhotosNumber =
             Number(newPhotosNumber) - Number(currentPhotosNumber);
 
-        let newPhotosArray = [...pages[pageIndex].photos];
+        let newPhotosArray = [...currentPage.photos];
 
         // If the new template has more photo slots than the current one
         if (additionalPhotosNumber > 0) {
             // Only the necessary amount of empty containers are added to fill the new template
             const photoSlotsToAdd =
-                Number(newPhotosNumber) - pages[pageIndex].photos.length;
+                Number(newPhotosNumber) - currentPage.photos.length;
 
             if (photoSlotsToAdd > 0) {
                 newPhotosArray.push(
@@ -332,7 +330,7 @@ export const changePageTemplate = ({
             }
         } else if (additionalPhotosNumber < 0) {
             // The number of photos in the current template is gotten
-            const photosInPage = pages[pageIndex].photos.filter(
+            const photosInPage = currentPage.photos.filter(
                 (photos) => photos.fileName !== '',
             );
 
@@ -357,14 +355,18 @@ export const changePageTemplate = ({
             }
         }
 
-        pages[pageIndex].photos = newPhotosArray;
+        pages[pageIndex] = {
+            ...currentPage,
+            template,
+            photos: newPhotosArray,
+        };
 
         return {
             ...state,
+            updatedAlbumStatus: 'Change Page Template',
             activeAlbum: {
-                ...state.activeAlbum!,
+                ...album,
                 pages,
-                updatedAlbumStatus: 'Change Page Template',
             },
         };
     });

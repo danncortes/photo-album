@@ -6,9 +6,10 @@ import {
     withState,
     WritableStateSource,
 } from '@ngrx/signals';
-import { computed, effect, ElementRef, inject } from '@angular/core';
+import { computed, effect, ElementRef, inject, untracked } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 
-import { ConfigService } from '../services/config.service';
+import { AlbumHistoryResult, ConfigService } from '../services/config.service';
 import {
     getAlbumAndDirectory,
     clearAlbum,
@@ -71,6 +72,9 @@ export type AlbumState = {
     pageDivElements: ElementRef<HTMLElement>[];
     updatedAlbumStatus: string | null;
     selectedPhotos: Set<FileDir>;
+    canUndo: boolean;
+    canRedo: boolean;
+    isHistoryLoading: boolean;
 };
 
 const initialState: AlbumState = {
@@ -82,6 +86,9 @@ const initialState: AlbumState = {
     pageDivElements: [],
     updatedAlbumStatus: null,
     selectedPhotos: new Set(),
+    canUndo: false,
+    canRedo: false,
+    isHistoryLoading: false,
     /* template Structure e.g.
         5-1-1-3-0-2
         [nPhotos]-[id]-[variant]-[nHorizontalPhotos]-[nVerticalPhotos]
@@ -264,27 +271,76 @@ export const AlbumStore = signalStore(
         }),
     })),
     withMethods((store, configService = inject(ConfigService)) => {
+        let saveQueue: Promise<void> = Promise.resolve();
+
+        const patchHistoryState = (result: AlbumHistoryResult) => {
+            patchState(store, {
+                canUndo: result.canUndo,
+                canRedo: result.canRedo,
+            });
+        };
+
         effect(() => {
             const activeAlbum = store.activeAlbum();
             const updatedAlbumStatus = store.updatedAlbumStatus();
 
             if (updatedAlbumStatus && activeAlbum) {
-                configService.saveAlbum(activeAlbum).subscribe({
-                    next: () => {
+                const albumSnapshot = structuredClone(activeAlbum);
+                untracked(() =>
+                    patchState(store, { updatedAlbumStatus: null }),
+                );
+                saveQueue = saveQueue
+                    .then(async () => {
+                        const result = await firstValueFrom(
+                            configService.saveAlbum(albumSnapshot),
+                        );
+                        patchHistoryState(result);
                         console.log('Album Saved - ', updatedAlbumStatus);
-                    },
-                    error: (error) => {
+                    })
+                    .catch((error) => {
                         console.error(updatedAlbumStatus, '- ' + error.message);
-                    },
-                    complete: () => {
-                        patchState(store, (state) => ({
-                            ...state,
-                            updatedAlbumStatus: null,
-                        }));
-                    },
-                });
+                    });
             }
         });
+
+        const loadHistoryStatus = async (albumId: string) => {
+            try {
+                patchHistoryState(
+                    await firstValueFrom(
+                        configService.getAlbumHistoryStatus(albumId),
+                    ),
+                );
+            } catch (error) {
+                console.error('Load Album History -', error);
+            }
+        };
+
+        const applyHistory = async (
+            operation: (
+                albumId: string,
+            ) => ReturnType<ConfigService['undoAlbumHistory']>,
+        ) => {
+            const albumId = store.activeAlbum()?.id;
+            if (!albumId || store.isHistoryLoading()) return;
+
+            patchState(store, { isHistoryLoading: true });
+            try {
+                await saveQueue;
+                const result = await firstValueFrom(operation(albumId));
+                if (result.album) {
+                    patchState(store, {
+                        activeAlbum: result.album,
+                        canUndo: result.canUndo,
+                        canRedo: result.canRedo,
+                        updatedAlbumStatus: null,
+                    });
+                }
+            } catch (error) {
+                console.error('Update Album History -', error);
+            } finally {
+                patchState(store, { isHistoryLoading: false });
+            }
+        };
 
         return {
             createAlbum: (album: Album) => configService.createAlbum(album),
@@ -297,6 +353,15 @@ export const AlbumStore = signalStore(
                 setActiveFolder(folder, store),
             clearPageDivElements: () => clearPageDivElements(store),
             clearAlbum: () => clearAlbum(store),
+            loadHistoryStatus,
+            undo: () =>
+                applyHistory((albumId) =>
+                    configService.undoAlbumHistory(albumId),
+                ),
+            redo: () =>
+                applyHistory((albumId) =>
+                    configService.redoAlbumHistory(albumId),
+                ),
             updateAlbumSettings: (settings: StyleSettings) =>
                 updateAlbumSettings(settings, store),
             updateAlbumSections: (sections: SectionsConfig) =>

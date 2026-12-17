@@ -17,6 +17,7 @@ const checks = [
         '--browsers=ChromeHeadless',
         '--progress=false',
     ],
+    ['Servidor', 'npm', '--prefix', resolve('config-server'), 'test'],
     ['Build', 'ng', 'build', '--configuration=production'],
 ];
 
@@ -53,11 +54,16 @@ try {
     const results = [];
     for (const [name, command, ...args] of checks) {
         console.log('\n▶', name);
-        const result = spawnSync(resolve('node_modules/.bin', command), args, {
-            cwd: workspace,
-            env: { ...process.env, NG_CLI_ANALYTICS: 'false' },
-            stdio: 'inherit',
-        });
+        const isNpmCommand = command === 'npm';
+        const result = spawnSync(
+            isNpmCommand ? command : resolve('node_modules/.bin', command),
+            args,
+            {
+                cwd: isNpmCommand ? process.cwd() : workspace,
+                env: { ...process.env, NG_CLI_ANALYTICS: 'false' },
+                stdio: 'inherit',
+            },
+        );
         if (result.error) console.error(result.error.message);
         if (result.status !== 0) process.exitCode = 1;
         results.push(name + (result.status === 0 ? ' OK' : ' FALLÓ'));

@@ -14,7 +14,9 @@ type IconName =
     | 'folder-open'
     | 'exclamation-triangle'
     | 'x-mark'
-    | 'plus';
+    | 'plus'
+    | 'arrow-uturn-left'
+    | 'arrow-uturn-right';
 
 const ICON_PATHS: Record<IconName, string[]> = {
     'chevron-left': ['M15.75 19.5 8.25 12l7.5-7.5'],
@@ -54,6 +56,8 @@ const ICON_PATHS: Record<IconName, string[]> = {
     ],
     'x-mark': ['M6 18 18 6M6 6l12 12'],
     plus: ['M12 4.5v15m7.5-7.5h-15'],
+    'arrow-uturn-left': ['M9 15 3 9m0 0 6-6M3 9h12a6 6 0 0 1 0 12h-3'],
+    'arrow-uturn-right': ['m15 15 6-6m0 0-6-6m6 6H9a6 6 0 0 0 0 12h3'],
 };
 
 @Component({

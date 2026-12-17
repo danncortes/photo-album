@@ -1,6 +1,7 @@
 import {
     Component,
     computed,
+    HostListener,
     inject,
     Injector,
     OnDestroy,
@@ -108,7 +109,41 @@ export class AlbumComponent implements OnInit, OnDestroy {
     ngOnInit() {
         this.route.params.subscribe(async (params) => {
             this.albumStore.getAlbumAndDirectory(params['id']);
+            await this.albumStore.loadHistoryStatus(params['id']);
         });
+    }
+
+    @HostListener('document:keydown', ['$event'])
+    handleHistoryShortcut(event: KeyboardEvent) {
+        const target = event.target;
+        if (
+            !(event.metaKey || event.ctrlKey) ||
+            event.altKey ||
+            event.key.toLowerCase() !== 'z' ||
+            this.isEditableTarget(target) ||
+            this.albumStore.isHistoryLoading()
+        ) {
+            return;
+        }
+
+        if (event.shiftKey) {
+            if (!this.albumStore.canRedo()) return;
+            event.preventDefault();
+            void this.albumStore.redo();
+            return;
+        }
+
+        if (!this.albumStore.canUndo()) return;
+        event.preventDefault();
+        void this.albumStore.undo();
+    }
+
+    private isEditableTarget(target: EventTarget | null) {
+        return (
+            target instanceof HTMLElement &&
+            (target.matches('input, textarea, select') ||
+                target.isContentEditable)
+        );
     }
 
     openAddPageDialog() {

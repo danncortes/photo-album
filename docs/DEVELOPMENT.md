@@ -1,8 +1,9 @@
 # Desarrollo local
 
 Entorno de verificación observado en macOS con Node 22.14, npm 10.9 y Chrome.
-Desde la raíz instala el frontend con `npm ci`. Para trabajar solo en lógica
-y pruebas basta con `npm run verify`.
+Desde la raíz instala el frontend con `npm ci` y el servidor con
+`npm --prefix config-server ci`. Para trabajar solo en lógica y pruebas basta
+con `npm run verify`.
 
 ## Editor completo
 
@@ -23,3 +24,7 @@ proceso usa Ctrl+C. El selector de carpetas requiere osascript en macOS.
 
 El arranque del servidor no está verificado. Falta declarar cors en su manifiesto
 aunque app.ts lo importa. Resolverlo desde dependencias del frontend es frágil.
+
+El primer acceso al historial crea `config-server/albums-history.json` desde la
+configuración actual. El archivo se puede versionar junto con
+`albums-config.json`; ambos contienen configuración, no las imágenes enlazadas.

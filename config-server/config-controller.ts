@@ -3,27 +3,19 @@ import * as path from 'path';
 import { exec } from 'child_process';
 import { Request, Response } from 'express';
 import { Album, AlbumPreview, AlbumsConfig, Directory } from '../src/types';
+import { AlbumsHistoryStore } from './albums-history';
 
 const supportedImageExtensions = ['jpg', 'jpeg', 'png', 'gif'];
 
-async function getAlbumsConfigFileData(): Promise<AlbumsConfig> {
-    const albumsConfigFileData: string = await fs.readFile(
-        path.resolve(__dirname, './albums-config.json'),
-        'utf-8',
-    );
-
-    return JSON.parse(albumsConfigFileData);
-}
-
 export const configPath = path.resolve(__dirname, './albums-config.json');
+export const historyPath = path.resolve(__dirname, './albums-history.json');
+const albumsHistory = new AlbumsHistoryStore(configPath, historyPath);
 
 async function loadAlbumConfigData(): Promise<AlbumsConfig> {
-    const filePath = path.resolve(__dirname, './albums-config.json');
     try {
-        const data = await fs.readFile(filePath, 'utf-8');
-        return JSON.parse(data) as AlbumsConfig;
+        return await albumsHistory.getCurrent();
     } catch (error) {
-        console.error(`Error reading or parsing file ${filePath}:`, error);
+        console.error(`Error reading configuration ${configPath}:`, error);
         throw error;
     }
 }
@@ -68,7 +60,7 @@ export async function getAlbum(req: Request, res: Response) {
     try {
         const { id } = req.params;
 
-        const albumsConfig: AlbumsConfig = await getAlbumsConfigFileData();
+        const albumsConfig = await loadAlbumConfigData();
 
         res.status(200).send(albumsConfig[id]);
     } catch (error) {
@@ -80,31 +72,12 @@ export async function getAlbum(req: Request, res: Response) {
     }
 }
 
-async function saveAlbumsConfigDataFile(
-    filePath: string,
-    config: AlbumsConfig,
-): Promise<void> {
-    try {
-        const data = JSON.stringify(config, null, 2);
-        await fs.writeFile(filePath, data, 'utf-8');
-        console.log(`Config saved to ${filePath}`);
-    } catch (error) {
-        console.error(`Error writing to file ${filePath}:`, error);
-        throw error;
-    }
-}
-
 export async function saveAlbum(req: Request, res: Response) {
     const config = req.body.config as Album;
-    const { id } = config;
-
-    const albumsConfig: AlbumsConfig = await getAlbumsConfigFileData();
-
-    albumsConfig[id] = config;
 
     try {
-        await saveAlbumsConfigDataFile(configPath, albumsConfig);
-        res.status(200).send();
+        const result = await albumsHistory.saveAlbum(config);
+        res.status(200).send(result);
     } catch (error) {
         console.error(`Error saving album:`, error);
         res.status(500).send('Error');
@@ -132,11 +105,7 @@ export async function createAlbum(req: Request, res: Response) {
             return;
         }
 
-        const albumsConfig: AlbumsConfig = await getAlbumsConfigFileData();
-
-        albumsConfig[id] = album;
-
-        await saveAlbumsConfigDataFile(configPath, albumsConfig);
+        await albumsHistory.setAlbumWithoutHistory(album);
         res.status(200).send();
     } catch (error) {
         console.error(`Error creating album:`, error);
@@ -214,6 +183,45 @@ export async function getAlbumDirectory(
 
         res.status(200).send(directory);
     } catch (error) {
+        res.status(500).send('Error');
+    }
+}
+
+export async function getHistoryStatus(req: Request, res: Response) {
+    try {
+        res.status(200).send(
+            await albumsHistory.getStatus(req.params['albumId']),
+        );
+    } catch (error) {
+        console.error('Error getting album history status:', error);
+        res.status(500).send('Error');
+    }
+}
+
+export async function undoAlbumHistory(req: Request, res: Response) {
+    try {
+        const result = await albumsHistory.undo(req.body.albumId);
+        if (!result.album) {
+            res.status(404).send('Album not found');
+            return;
+        }
+        res.status(200).send(result);
+    } catch (error) {
+        console.error('Error undoing album history:', error);
+        res.status(500).send('Error');
+    }
+}
+
+export async function redoAlbumHistory(req: Request, res: Response) {
+    try {
+        const result = await albumsHistory.redo(req.body.albumId);
+        if (!result.album) {
+            res.status(404).send('Album not found');
+            return;
+        }
+        res.status(200).send(result);
+    } catch (error) {
+        console.error('Error redoing album history:', error);
         res.status(500).send('Error');
     }
 }

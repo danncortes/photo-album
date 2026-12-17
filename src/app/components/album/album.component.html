@@ -16,6 +16,28 @@
             <span class="text-gray-500 text-2xl font-thin mr-2">
                 {{ albumStore.activeAlbum()?.pages?.length }} Pages</span
             >
+            <button
+                class="btn btn-sm btn-ghost"
+                [disabled]="
+                    !albumStore.canUndo() || albumStore.isHistoryLoading()
+                "
+                (click)="albumStore.undo()"
+                aria-label="Undo album change"
+                title="Undo (Cmd/Ctrl+Z)"
+            >
+                <app-icon name="arrow-uturn-left" size="size-5" />
+            </button>
+            <button
+                class="btn btn-sm btn-ghost mr-2"
+                [disabled]="
+                    !albumStore.canRedo() || albumStore.isHistoryLoading()
+                "
+                (click)="albumStore.redo()"
+                aria-label="Redo album change"
+                title="Redo (Cmd/Ctrl+Shift+Z)"
+            >
+                <app-icon name="arrow-uturn-right" size="size-5" />
+            </button>
             <button class="btn btn-sm mr-2" (click)="openAddPageDialog()">
                 <app-icon name="document-plus" size="size-5" />
 

@@ -3383,8 +3383,7 @@
         "height": 30
       },
       "gap": 0.7
-    },
-    "updatedAlbumStatus": "Change Page Template"
+    }
   },
   "prueba": {
     "name": "prueba-nueva",
@@ -3740,8 +3739,7 @@
         "height": 30
       },
       "gap": 0.5
-    },
-    "updatedAlbumStatus": "Change Page Template"
+    }
   },
   "mutter-tag-2025": {
     "name": "mutter-tag-2025",
@@ -3852,8 +3850,7 @@
         "height": 30
       },
       "gap": "0.3"
-    },
-    "updatedAlbumStatus": "Change Page Template"
+    }
   },
   "Beste-5": {
     "name": "Beste 5",
@@ -8848,7 +8845,6 @@
       "paddingIn": 0.8,
       "photoBorderRadius": 0.5
     },
-    "updatedAlbumStatus": "Change Page Template",
     "sections": {
       "position": "lateral",
       "padding": 0.2,
@@ -9259,8 +9255,7 @@
       "paddingBottom": 0.8,
       "paddingLeft": 0.8,
       "photoBorderRadius": 1
-    },
-    "updatedAlbumStatus": "Change Page Template"
+    }
   },
   "simon-und-benni": {
     "name": "simon-und-benni",
@@ -9315,7 +9310,6 @@
       "paddingRight": 1,
       "paddingBottom": 1,
       "paddingLeft": 1
-    },
-    "updatedAlbumStatus": "Change Page Template"
+    }
   }
 }

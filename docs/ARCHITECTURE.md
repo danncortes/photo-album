@@ -12,7 +12,8 @@ abre AlbumComponent. Una ruta desconocida vuelve al inicio.
    page-store.methods.ts gestiona composición y exportación.
 4. Un efecto reactivo observa cambios y dispara el guardado mediante
    ConfigService y POST /album/save. Editar puede escribir en disco sin
-   pulsar un botón. Conviene probar errores y respuestas fuera de orden.
+   pulsar un botón. Los autosaves se encolan en el navegador y el servidor
+   serializa guardado, undo y redo para preservar el orden.
 5. El navegador convierte páginas renderizadas a PNG y las empaqueta en ZIP.
 
 La selección de plantillas según cantidad y orientación de fotos vive en
@@ -20,6 +21,20 @@ La selección de plantillas según cantidad y orientación de fotos vive en
 foto a una página llena comparten ese algoritmo. Al llenar una página se busca
 el primer template sugerido para `N + 1` fotos; si no hay sugerencias se usa el
 primer template disponible con esa capacidad.
+
+## Historial del álbum
+
+`config-server/albums-history.json` conserva el estado actual completo de
+`albums-config.json`, los estados anteriores y los estados disponibles para
+redo. `albums-history.ts` limita a diez la suma de estados recuperables. Solo
+POST /album/save crea una versión; crear un álbum sincroniza el estado actual
+sin añadir un paso.
+
+El historial es la fuente autoritativa. Cada cambio escribe primero el
+historial y después `albums-config.json`, ambos mediante reemplazo atómico. Si
+la segunda escritura queda interrumpida, la siguiente lectura repara la
+configuración desde el historial. Undo y redo devuelven el álbum activo al
+AlbumStore sin activar un nuevo autosave.
 
 ## Límite con el disco
 

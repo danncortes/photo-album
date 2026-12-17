@@ -2,9 +2,10 @@
 
 Editor local de álbumes con vistas previas, composición de páginas y exportación de imágenes.
 
-Para comprobar el frontend con Node, npm y Chrome, ejecuta `npm ci` y después
-`npm run verify`. No hace falta iniciar Express. Para abrir el editor consulta
-[Desarrollo](docs/DEVELOPMENT.md) primero. El editor guarda cambios automáticamente.
+Para comprobar la aplicación con Node, npm y Chrome, ejecuta `npm ci`, después
+`npm --prefix config-server ci` y finalmente `npm run verify`. No hace falta
+iniciar Express. Para abrir el editor consulta [Desarrollo](docs/DEVELOPMENT.md)
+primero. El editor guarda cambios automáticamente.
 
 - [Arquitectura y recorrido de una foto](docs/ARCHITECTURE.md)
 - [Tecnologías](docs/STACK.md)

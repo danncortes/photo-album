@@ -3,6 +3,12 @@ import { Album } from '../../types';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 
+export type AlbumHistoryResult = {
+    album: Album | undefined;
+    canUndo: boolean;
+    canRedo: boolean;
+};
+
 @Injectable({
     providedIn: 'root',
 })
@@ -31,9 +37,30 @@ export class ConfigService {
     }
 
     saveAlbum(album: Album) {
-        return this.http.post('http://localhost:3333/album/save', {
-            config: album,
-        });
+        return this.http.post<AlbumHistoryResult>(
+            'http://localhost:3333/album/save',
+            { config: album },
+        );
+    }
+
+    getAlbumHistoryStatus(albumId: string) {
+        return this.http.get<AlbumHistoryResult>(
+            `http://localhost:3333/album/history/status/${albumId}`,
+        );
+    }
+
+    undoAlbumHistory(albumId: string) {
+        return this.http.post<AlbumHistoryResult>(
+            'http://localhost:3333/album/history/undo',
+            { albumId },
+        );
+    }
+
+    redoAlbumHistory(albumId: string) {
+        return this.http.post<AlbumHistoryResult>(
+            'http://localhost:3333/album/history/redo',
+            { albumId },
+        );
     }
 
     pickFolder() {

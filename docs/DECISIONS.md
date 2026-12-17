@@ -1,5 +1,19 @@
 # Registro de decisiones
 
+## 2026-12-17 · Historial persistente como fuente autoritativa
+
+Undo y redo deben representar versiones completas de `albums-config.json` y
+sobrevivir al reinicio. Elegimos un `albums-history.json` versionable con el
+estado actual, pasado y futuro, limitado a diez estados recuperables en total.
+El historial se escribe antes que la configuración y puede repararla tras una
+interrupción. Esto duplica parte de los datos y hace que una edición manual
+aislada de `albums-config.json` sea reemplazada; a cambio mantiene coherentes
+el cursor del historial y el archivo usado por la aplicación. Solo el guardado
+de un álbum crea una versión. Crear álbumes sincroniza el estado sin crearla.
+
+Se descartó mantener el historial solo en Angular porque se perdería al cerrar
+el navegador y no representaría de forma fiable el archivo persistido.
+
 ## 2026-12-17 · Verificar el frontend en una copia temporal
 
 Angular empaqueta src/assets y hay enlaces a bibliotecas personales. Ejecutar

@@ -92,4 +92,52 @@ describe('AlbumComponent', () => {
         );
         expect(component.isDownloadingPages()).toBeFalse();
     });
+
+    it('uses Ctrl+Z to undo when focus is outside an editable field', () => {
+        patchState(albumStore as unknown as Store, { canUndo: true });
+        const undo = spyOn(albumStore, 'undo').and.resolveTo();
+        const event = new KeyboardEvent('keydown', {
+            key: 'z',
+            ctrlKey: true,
+            cancelable: true,
+        });
+
+        component.handleHistoryShortcut(event);
+
+        expect(undo).toHaveBeenCalled();
+        expect(event.defaultPrevented).toBeTrue();
+    });
+
+    it('uses Ctrl+Shift+Z to redo', () => {
+        patchState(albumStore as unknown as Store, { canRedo: true });
+        const redo = spyOn(albumStore, 'redo').and.resolveTo();
+        const event = new KeyboardEvent('keydown', {
+            key: 'z',
+            ctrlKey: true,
+            shiftKey: true,
+            cancelable: true,
+        });
+
+        component.handleHistoryShortcut(event);
+
+        expect(redo).toHaveBeenCalled();
+        expect(event.defaultPrevented).toBeTrue();
+    });
+
+    it('keeps native undo behavior inside editable fields', () => {
+        patchState(albumStore as unknown as Store, { canUndo: true });
+        const undo = spyOn(albumStore, 'undo').and.resolveTo();
+        const input = document.createElement('input');
+        const event = new KeyboardEvent('keydown', {
+            key: 'z',
+            ctrlKey: true,
+            cancelable: true,
+        });
+        Object.defineProperty(event, 'target', { value: input });
+
+        component.handleHistoryShortcut(event);
+
+        expect(undo).not.toHaveBeenCalled();
+        expect(event.defaultPrevented).toBeFalse();
+    });
 });
