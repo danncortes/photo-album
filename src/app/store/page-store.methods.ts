@@ -4,7 +4,7 @@ import JSZip from 'jszip';
 import domtoimage from 'dom-to-image-more';
 import { Observable, of } from 'rxjs';
 
-import { AlbumState, AlbumStore, Store } from './albums.store';
+import { AlbumState, Store } from './albums.store';
 import {
     Album,
     Page,
@@ -12,11 +12,13 @@ import {
     PhotoConfig,
     SectionsConfig,
     ShiftDirection,
+    Template,
 } from '../../types';
 import {
     insertPageIntoSections,
     removePageFromSections,
 } from './sections-range.utils';
+import { getImageProportion, getSuggestedPages } from './suggested-pages.utils';
 
 export type ShiftPagePositionParams = {
     pageIndex: number;
@@ -52,6 +54,8 @@ export type AddPhotoParams = {
     fileName: string;
     folderName: string;
 };
+
+type ImageProportionLoader = typeof getImageProportion;
 
 export const clearPageDivElements = (
     store: WritableStateSource<AlbumState>,
@@ -644,47 +648,79 @@ export const shiftPhotoPosition = (
     });
 };
 
-export const addPhoto = (
+export const addPhoto = async (
     { pageIndex, fileName, folderName }: AddPhotoParams,
     store: Store,
+    loadImageProportion: ImageProportionLoader = getImageProportion,
 ) => {
-    patchState(store, (state) => {
-        const newPhoto = {
-            fileName,
-            path: folderName,
-            styles: [],
-        };
+    const newPhoto: PhotoConfig = {
+        fileName,
+        path: folderName,
+        styles: [],
+    };
+    const state = getState(store);
+    const album = state.activeAlbum!;
+    const currentPage = album.pages[pageIndex];
+    const emptyPhotoSlotIndex = currentPage.photos.findIndex(
+        (photo) =>
+            !photo.fileName || photo.path === undefined || photo.path === null,
+    );
 
-        const album = state.activeAlbum!;
-        const emptyPhotoSlotIndex = album.pages[pageIndex].photos.findIndex(
-            (photo) => photo.fileName === '',
-        );
-        const photos = album.pages[pageIndex].photos;
-        let page = album.pages[pageIndex];
-
-        if (emptyPhotoSlotIndex >= 0) {
-            photos.splice(emptyPhotoSlotIndex, 1, newPhoto);
-        } else {
-            photos.push(newPhoto);
-        }
-
-        page = {
-            ...page,
+    if (emptyPhotoSlotIndex >= 0) {
+        const photos = [...currentPage.photos];
+        photos[emptyPhotoSlotIndex] = newPhoto;
+        updatePageAfterAddingPhoto(store, album, pageIndex, {
+            ...currentPage,
             photos,
-        };
+        });
+        return;
+    }
 
-        const { pages } = album;
+    const photos = [...currentPage.photos, newPhoto];
+    const templates = state.templates.flat().flat() as Template[];
+    const proportions = await Promise.all(
+        photos.map((photo) =>
+            loadImageProportion(
+                `assets/albums/${album.id}${photo.path}/${photo.fileName}`,
+            ),
+        ),
+    );
+    const suggestedPage = getSuggestedPages(templates, photos, proportions)[0];
+    const fallbackTemplate = templates.find(
+        (template) => Number(template.name.split('-')[0]) === photos.length,
+    );
 
-        pages.splice(pageIndex, 1, page);
+    if (!suggestedPage && !fallbackTemplate) {
+        console.error(`No template supports ${photos.length} photos`);
+        return;
+    }
 
-        return {
-            ...state,
-            activeAlbum: {
-                ...album,
-                pages,
-            } as Album,
-            updatedAlbumStatus: 'Add Photo',
-        };
+    updatePageAfterAddingPhoto(
+        store,
+        album,
+        pageIndex,
+        suggestedPage
+            ? { ...currentPage, ...suggestedPage }
+            : {
+                  ...currentPage,
+                  template: fallbackTemplate!.name,
+                  photos,
+              },
+    );
+};
+
+const updatePageAfterAddingPhoto = (
+    store: Store,
+    album: Album,
+    pageIndex: number,
+    page: Page,
+) => {
+    const pages = [...album.pages];
+    pages[pageIndex] = page;
+
+    patchState(store, {
+        activeAlbum: { ...album, pages },
+        updatedAlbumStatus: 'Add Photo',
     });
 };
 

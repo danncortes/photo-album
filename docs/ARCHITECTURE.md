@@ -15,6 +15,12 @@ abre AlbumComponent. Una ruta desconocida vuelve al inicio.
    pulsar un botón. Conviene probar errores y respuestas fuera de orden.
 5. El navegador convierte páginas renderizadas a PNG y las empaqueta en ZIP.
 
+La selección de plantillas según cantidad y orientación de fotos vive en
+`suggested-pages.utils.ts`. El diálogo para crear páginas y la adición de una
+foto a una página llena comparten ese algoritmo. Al llenar una página se busca
+el primer template sugerido para `N + 1` fotos; si no hay sugerencias se usa el
+primer template disponible con esa capacidad.
+
 ## Límite con el disco
 
 ConfigService llama a Express en localhost:3333. config-server/routes.ts
