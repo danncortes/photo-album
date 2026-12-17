@@ -3,6 +3,7 @@
     "version": "0.0.0",
     "type": "module",
     "scripts": {
+        "verify": "node scripts/verify.mjs",
         "ng": "ng",
         "start": "ng serve",
         "build": "ng build",

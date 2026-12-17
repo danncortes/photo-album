@@ -624,7 +624,7 @@ export const shiftPhotoPosition = (
             return state;
         }
 
-        let toIndex = photoIndex + direction;
+        const toIndex = photoIndex + direction;
 
         [photos[fromIndex], photos[toIndex]] = [
             photos[toIndex],

@@ -39,7 +39,7 @@ export class AddPagePhotosComponent implements OnInit {
         const pages = [];
         const templates = this.albumStore.templates().flat().flat();
 
-        for (let template of templates) {
+        for (const template of templates) {
             const { name, order } = template;
             const [nPhotos, , , nLandscapePhotos, nPortraitPhotos] =
                 name.split('-');
@@ -60,7 +60,7 @@ export class AddPagePhotosComponent implements OnInit {
             }
 
             const squareSlots = order.filter((o) => o === 's');
-            let isTemplateValid =
+            const isTemplateValid =
                 hasTheSameNPhotoSlots() &&
                 (hasSamePortraitsAndLandscapes() ||
                     allSlotsAreSquare() ||
@@ -76,7 +76,7 @@ export class AddPagePhotosComponent implements OnInit {
                                     this.landscapePhotos()))));
 
             if (isTemplateValid) {
-                let page = {
+                const page = {
                     template: name,
                     photos: this.getSortedPhotosInTemplate(
                         order,
@@ -152,7 +152,7 @@ export class AddPagePhotosComponent implements OnInit {
 
         const templatePriorityOder = [...templateOrder].sort();
 
-        for (let orientation of templatePriorityOder) {
+        for (const orientation of templatePriorityOder) {
             const templatePositionIndex =
                 templateOrderCopy.indexOf(orientation);
 

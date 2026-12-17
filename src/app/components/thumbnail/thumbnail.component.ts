@@ -19,7 +19,7 @@ import { AlbumStore } from '../../store/albums.store';
     styleUrl: './thumbnail.component.css',
 })
 export class ThumbnailComponent implements OnInit {
-    menu = viewChild<TemplateRef<any>>('menu');
+    menu = viewChild<TemplateRef<unknown>>('menu');
     path = input.required<string>();
     name = input.required<string>();
     pages = input.required<number[]>();
@@ -55,7 +55,7 @@ export class ThumbnailComponent implements OnInit {
         imageUrl: string,
         maxWidth: number = 300,
         maxHeight: number = 200,
-    ): Promise<any> {
+    ): Promise<string> {
         return new Promise((resolve, reject) => {
             const img = new Image();
             img.crossOrigin = 'Anonymous'; // Avoid CORS issues if loading from another domain

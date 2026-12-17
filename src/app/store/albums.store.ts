@@ -249,10 +249,10 @@ export const AlbumStore = signalStore(
         photosInPage: computed(() => {
             const photosDicc: PhotosDictionary = {};
 
-            for (let [pageIndex, page] of Object.entries(
+            for (const [pageIndex, page] of Object.entries(
                 store.activeAlbum()?.pages || [],
             )) {
-                for (let photo of page.photos) {
+                for (const photo of page.photos) {
                     if (photo.fileName in photosDicc) {
                         photosDicc[photo.fileName].push(parseInt(pageIndex));
                     } else {

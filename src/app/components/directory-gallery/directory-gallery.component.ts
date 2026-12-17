@@ -53,7 +53,7 @@ export class DirectoryGalleryComponent {
             },
         ];
 
-        for (let directoryPath of this.activeDirectoryPath()) {
+        for (const directoryPath of this.activeDirectoryPath()) {
             directory = (directory[directoryPath.index] as FolderDir).sub;
         }
 
@@ -98,15 +98,17 @@ export class DirectoryGalleryComponent {
     }
 
     openAddPagePhotosDialog() {
-        const dialogRef: DialogRef<AddPagePhotosResult, AddPagePhotosComponent> =
-            this.dialog.open(AddPagePhotosComponent, {
-                injector: this.injector,
-                minWidth: '600px',
-                data: {
-                    albumId: this.albumStore.activeAlbum()?.id,
-                    photos: this.albumStore.selectedPhotos(),
-                },
-            });
+        const dialogRef: DialogRef<
+            AddPagePhotosResult,
+            AddPagePhotosComponent
+        > = this.dialog.open(AddPagePhotosComponent, {
+            injector: this.injector,
+            minWidth: '600px',
+            data: {
+                albumId: this.albumStore.activeAlbum()?.id,
+                photos: this.albumStore.selectedPhotos(),
+            },
+        });
 
         dialogRef.closed.subscribe((result) => {
             if (result) {

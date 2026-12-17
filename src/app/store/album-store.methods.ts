@@ -95,10 +95,7 @@ export const updateAlbumSettings = (settings: StyleSettings, store: Store) => {
     }));
 };
 
-export const updateAlbumSections = (
-    sections: SectionsConfig,
-    store: Store,
-) => {
+export const updateAlbumSections = (sections: SectionsConfig, store: Store) => {
     patchState(store, (state) => ({
         ...state,
         activeAlbum: {

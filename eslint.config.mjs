@@ -30,7 +30,7 @@ export default [
 
         languageOptions: {
             globals: {
-                ...globals.browser,
+                ...Object.fromEntries(Object.entries(globals.browser).map(([key, value]) => [key.trim(), value])),
             },
 
             parser: tsParser,
