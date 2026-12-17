@@ -8013,7 +8013,9 @@
           {
             "fileName": "IMG_6020.png",
             "path": "/2025/2025-01",
-            "styles": []
+            "styles": [
+              "object-position: top;"
+            ]
           }
         ],
         "template": "1-1-1-1-1"
@@ -8143,36 +8145,22 @@
         ]
       },
       {
-        "template": "2-1-2-0-2",
+        "template": "3-1-2-0-3",
         "photos": [
+          {
+            "fileName": "IMG_6515.png",
+            "path": "/2025/2025-03",
+            "styles": []
+          },
           {
             "fileName": "IMG_6402.png",
             "path": "/2025/2025-03",
             "styles": []
           },
           {
-            "fileName": "IMG_6515.png",
-            "path": "/2025/2025-03",
-            "styles": []
-          }
-        ]
-      },
-      {
-        "template": "2-1-1-2-0",
-        "photos": [
-          {
-            "path": "/2025/2025-04",
             "fileName": "IMG_8662.png",
-            "styles": [
-              "object-position: left;"
-            ]
-          },
-          {
-            "fileName": "IMG_6631.png",
             "path": "/2025/2025-04",
-            "styles": [
-              "object-position: top;"
-            ]
+            "styles": []
           }
         ]
       },
@@ -8636,41 +8624,26 @@
         ]
       },
       {
-        "template": "3-2-1-3-0",
+        "template": "4-3-3-2-2",
         "photos": [
+          {
+            "path": "/2025/2025-10",
+            "fileName": "IMG_0082.png",
+            "styles": []
+          },
           {
             "path": "/2025/2025-10",
             "fileName": "IMG_0047.png",
             "styles": []
           },
           {
-            "path": "/2025/2025-10",
-            "fileName": "IMG_0039.png",
-            "styles": []
-          },
-          {
-            "path": "/2025/2025-10",
-            "fileName": "IMG_0082.png",
-            "styles": []
-          }
-        ]
-      },
-      {
-        "template": "3-3-2-2-1",
-        "photos": [
-          {
-            "path": "/2025/2025-10",
             "fileName": "IMG_8063.png",
+            "path": "/2025/2025-10",
             "styles": []
           },
           {
-            "path": "/2025/2025-10",
-            "fileName": "IMG_8094.png",
-            "styles": []
-          },
-          {
-            "path": "/2025/2025-10",
             "fileName": "IMG_8055.png",
+            "path": "/2025/2025-10",
             "styles": []
           }
         ]
@@ -8738,27 +8711,7 @@
         ]
       },
       {
-        "template": "3-2-2-0-3",
-        "photos": [
-          {
-            "path": "/2025/2025-12",
-            "fileName": "IMG_0404.png",
-            "styles": []
-          },
-          {
-            "path": "/2025/2025-12",
-            "fileName": "IMG_0405.png",
-            "styles": []
-          },
-          {
-            "path": "/2025/2025-12",
-            "fileName": "IMG_0412.png",
-            "styles": []
-          }
-        ]
-      },
-      {
-        "template": "3-2-4-0-3",
+        "template": "5-1-1-2-3",
         "photos": [
           {
             "path": "/2025/2025-12",
@@ -8767,12 +8720,22 @@
           },
           {
             "path": "/2025/2025-12",
-            "fileName": "IMG_0428.png",
+            "fileName": "IMG_0487.png",
             "styles": []
           },
           {
             "path": "/2025/2025-12",
-            "fileName": "IMG_0487.png",
+            "fileName": "IMG_0428.png",
+            "styles": []
+          },
+          {
+            "fileName": "IMG_0404.png",
+            "path": "/2025/2025-12",
+            "styles": []
+          },
+          {
+            "fileName": "IMG_0412.png",
+            "path": "/2025/2025-12",
             "styles": []
           }
         ]
@@ -9177,7 +9140,7 @@
         {
           "name": "2025",
           "from": 183,
-          "to": 231,
+          "to": 228,
           "color": "rgba(126, 196, 191, 1)",
           "fontColor": "#2f6054",
           "subsections": [
@@ -9199,47 +9162,47 @@
             {
               "name": "April",
               "from": 196,
-              "to": 199
+              "to": 198
             },
             {
               "name": "Mai",
-              "from": 200,
-              "to": 201
+              "from": 199,
+              "to": 200
             },
             {
               "name": "Juni",
-              "from": 202,
-              "to": 207
+              "from": 201,
+              "to": 206
             },
             {
               "name": "Juli",
-              "from": 208,
-              "to": 209
+              "from": 207,
+              "to": 208
             },
             {
               "name": "August",
-              "from": 210,
-              "to": 216
+              "from": 209,
+              "to": 215
             },
             {
               "name": "September",
-              "from": 217,
-              "to": 219
+              "from": 216,
+              "to": 218
             },
             {
               "name": "Oktober",
-              "from": 220,
-              "to": 223
+              "from": 219,
+              "to": 221
             },
             {
               "name": "November",
-              "from": 224,
-              "to": 224
+              "from": 222,
+              "to": 222
             },
             {
               "name": "Dezember",
-              "from": 225,
-              "to": 231
+              "from": 223,
+              "to": 228
             }
           ]
         }

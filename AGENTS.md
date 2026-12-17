@@ -8,9 +8,9 @@ español el motivo y las consecuencias de cambios importantes con ejemplos del e
   Evita duplicar estado derivable. Separa cálculo de efectos que escriben en disco.
 - Implementa primero y después prueba. Usa datos ficticios y el cliente HTTP
   de pruebas. Nunca pruebes contra álbumes reales ni sigas enlaces de fotos.
-- No edites ni prepares src/assets/albums, config-server/albums-config.json,
-  config-server/temp.json, .env, dist ni fotos personales. Git ya rastrea
-  algunos de estos recursos. Revisa rutas y diff antes de publicar.
+- No edites ni prepares src/assets/albums, config-server/temp.json, .env, dist
+  ni fotos personales. Git ya rastrea algunos de estos recursos. Revisa rutas
+  y diff antes de publicar.
 - Actualiza docs/ cuando cambien contratos, stack o decisiones. Para cerrar
   ejecuta npm run verify. Si cambia Express, añade pruebas aisladas del servidor.
   Para UI comprueba también el flujo afectado con datos ficticios.
